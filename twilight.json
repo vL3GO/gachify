@@ -1,8 +1,8 @@
 {
     "type": "react",
     "name": {
-        "en": "Gachify",
-        "ar": "قاتشفاي"
+        "ar": "قاتشفاي",
+        "en": "Gachify"
     },
     "repository": "https://github.com/vL3GO/gachify",
     "author_email": "valcatrazx@gmail.com",
@@ -2357,9 +2357,9 @@
             ]
         }
     ],
-    "support_url": null,
+    "support_url": "https://gachify.sa",
     "description": {
-        "en": "",
-        "ar": ""
+        "ar": null,
+        "en": null
     }
 }
