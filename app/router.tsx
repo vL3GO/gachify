@@ -1,4 +1,5 @@
 import { lazy } from 'react';
+import { GachifyBlocks } from './components/gachify/Blocks';
 import { createRouter } from '@salla.sa/twilight-theme-engine/tanstack';
 import { registry } from '@salla.sa/twilight-theme-engine';
 import {
@@ -43,6 +44,7 @@ registry.register('product:list-skeleton', ProductListSkeleton);
 
 registerHomeComponents({
   ...DefaultHomeComponents,
+  ...GachifyBlocks,
   brands: Brands,
   'enhanced-slider': EnhancedSlider,
   'custom-testimonials': CustomTestimonials,
@@ -168,3 +170,5 @@ declare module '@tanstack/react-router' {
     router: ReturnType<typeof getRouter>;
   }
 }
+
+registerHomeComponentConfig(Object.fromEntries(Object.keys(GachifyBlocks).map(key=>[key,{className:`gf-editor-block gf-editor-${key.replace('gachify-','')}`,renderOnMount:true}])));

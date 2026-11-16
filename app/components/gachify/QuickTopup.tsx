@@ -1,16 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useId } from 'react';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { product as productApi, parseNextPageToken } from '@salla.sa/twilight-theme-engine/api/product';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { SallaProductOptionsCore } from '@salla.sa/twilight-components-react/product-options';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
-import { ASSETS, GAMES, accountFields, categoryId, responsePrice, verificationMatches, type Game, type GameProfile } from '../../lib/gachify';
+import { ASSETS, accountFields, responsePrice, verificationMatches, type Game, type GameProfile } from '../../lib/gachify';
+import { gameBindings, type GameBinding } from '../../lib/gachifyBlocks';
 import { PackageCard } from './PackageCard';
 import { AccountVerification } from './AccountVerification';
 import { GameAccountFields,gameAccountOptions } from './GameAccountFields';
 
-export function QuickTopup({initialGame,initialCategory}: {initialGame?: Game;initialCategory?:number}) {
+export function QuickTopup({initialGame,initialCategory,bindings,title="الشحن السريع"}: {initialGame?: Game;initialCategory?:number;bindings?:GameBinding[];title?:string}) {
+  const headingId=useId();
   const { theme } = useTwilight();
+  const configured=bindings??gameBindings(undefined,theme?.settings);
+  const games=configured.map(item=>item.game);
   const [game, setGame] = useState<Game | null>(initialGame || null);
   const [mode, setMode] = useState<'regular' | 'tamara' | null>(initialGame ? 'regular' : null);
   const [step, setStep] = useState(initialGame ? 2 : 0);
@@ -29,9 +33,12 @@ export function QuickTopup({initialGame,initialCategory}: {initialGame?: Game;in
   const optionsElement=useRef<{getSelectedOptionsData:()=>Promise<Record<string,unknown>>;validateAndScroll:()=>Promise<boolean>}|null>(null);
   const revision = useRef(0);
   const submitting = useRef(false);
-  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem(`gachify:quick:last-native:${location.hostname}`)||'null');if(saved&&GAMES.some(item=>item.key===saved.game)&&/^\d+$/.test(saved.productId))setLast(saved);}catch{/* private mode */}},[]);
+  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem(`gachify:quick:last-native:${location.hostname}`)||'null');if(saved&&games.some(item=>item.key===saved.game)&&/^\d+$/.test(saved.productId))setLast(saved);}catch{/* private mode */}},[]);
   const optionsRef = useCallback((element: {setOptionsData?: (options: never[]) => void;getSelectedOptionsData:()=>Promise<Record<string,unknown>>;validateAndScroll:()=>Promise<boolean>} | null) => { optionsElement.current=element; element?.setOptionsData?.(gameAccountOptions(selected?.options).other as never[]); }, [selected]);
-  const category = initialCategory || (game ? categoryId(game, theme?.settings, mode === 'tamara') : 0);
+  const binding=configured.find(item=>item.game.key===game?.key);
+  const category = initialCategory || (mode==='tamara'?binding?.installments:binding?.category) || 0;
+  const productIds=mode==='tamara'?binding?.installmentProducts:binding?.products;
+  const productSignature=(productIds??[]).join(',');
   useEffect(() => {
     const controller = new AbortController();
     setSelected(null); setFields({uid:'',server:''}); setVerified(null); setConfirmed(false); setQuery(''); setPrice(null);
@@ -42,7 +49,7 @@ export function QuickTopup({initialGame,initialCategory}: {initialGame?: Game;in
         const all: Product[] = [];
         let next:string|null=null;
         for (let page=1; page<=10; page++) {
-          const response = await productApi.list({source:'categories',sourceValue:[category],perPage:100,...(next?parseNextPageToken(next):{}),signal:controller.signal});
+          const response = await productApi.list({source:productIds?.length?'selected':'categories',sourceValue:productIds?.length?productIds:[category],perPage:100,...(next?parseNextPageToken(next):{}),signal:controller.signal});
           all.push(...response.items); if (!response.next) break;
           next=response.next;
         }
@@ -51,7 +58,7 @@ export function QuickTopup({initialGame,initialCategory}: {initialGame?: Game;in
       finally { if (!controller.signal.aborted) setLoading(false); }
     })();
     return () => controller.abort();
-  }, [game, mode, category]);
+  }, [game, mode, category, productSignature]);
   async function chooseProduct(item: Pick<Product,'id'>) {
     const version = ++revision.current; setLoading(true); setMessage('');
     try {
@@ -98,9 +105,9 @@ export function QuickTopup({initialGame,initialCategory}: {initialGame?: Game;in
     finally {submitting.current=false;setBusy(false);}
   }
   const labels=['اختيار اللعبة','آلية الشحن','اختيار الباقة','بيانات الحساب','الدفع'];
-  return <section id="gachify-quick-topup" className="gq gr-inline-quick" aria-label="الشحن السريع"><div className="gq-panel"><div className="gq-head"><h3 id="gq-heading">الشحن السريع</h3>
+  return <section className="gq gr-inline-quick gf-quick-topup" aria-labelledby={headingId}><div className="gq-panel"><div className="gq-head"><h3 id={headingId}>{title}</h3>
     <ol className="gq-steps">{labels.map((label,index)=><li key={label} className={step===index?'is-active':step>index?'is-done':''}><button type="button" disabled={index>step||busy} onClick={()=>setStep(index)}><span>{index+1}</span>{label}</button></li>)}</ol></div>
-    {step===0 && <><div className="gq-games">{GAMES.map(item=><button type="button" key={item.key} aria-pressed={game?.key===item.key} onClick={()=>{revision.current++;setGame(item);setMode(null);setStep(1);}}><img src={`${ASSETS}/${item.key==='marvel'?'topup/marvel/logo.webp':`topup/static/icons/${item.key}.webp`}`} alt="" /><bdi>{item.name}</bdi></button>)}</div><button type="button" className="gq-repeat" disabled={!last} title="آخر باقة أضفتها للسلة على هذا الجهاز" onClick={()=>{if(!last)return;const previous=GAMES.find(item=>item.key===last.game);if(!previous)return;revision.current++;setGame(previous);setMode(last.mode);void chooseProduct({id:Number(last.productId)});}}>↻ كرر آخر باقة</button></>}
+    {step===0 && <><div className="gq-games">{games.map(item=><button type="button" key={item.key} aria-pressed={game?.key===item.key} onClick={()=>{revision.current++;setGame(item);setMode(null);setStep(1);}}><img src={`${ASSETS}/${item.key==='marvel'?'topup/marvel/logo.webp':`topup/static/icons/${item.key}.webp`}`} alt="" /><bdi>{item.name}</bdi></button>)}</div><button type="button" className="gq-repeat" disabled={!last} title="آخر باقة أضفتها للسلة على هذا الجهاز" onClick={()=>{if(!last)return;const previous=games.find(item=>item.key===last.game);if(!previous)return;revision.current++;setGame(previous);setMode(last.mode);void chooseProduct({id:Number(last.productId)});}}>↻ كرر آخر باقة</button></>}
     {step===1 && <div className="gq-methods"><button type="button" onClick={()=>{setMode('regular');setStep(2);}}>عادي</button><button type="button" onClick={()=>{setMode('tamara');setStep(2);}}>تمارا</button></div>}
     {step===2 && <><input type="search" className="gq-pack-search" aria-label="البحث عن باقة" placeholder="ابحث عن باقتك…" value={query} onChange={event=>setQuery(event.target.value)} /><div className="gq-packs" aria-busy={loading}>{loading?<p>جاري تحميل الباقات…</p>:products.filter(item=>item.name.toLowerCase().includes(query.toLowerCase())).map(item=><PackageCard key={item.id} product={item} game={game?.key} selected={item.id===selected?.id} onSelect={()=>void chooseProduct(item)} />)}{!loading&&!products.length&&<p>لا توجد باقات متاحة حاليًا.</p>}</div></>}
     {selected && game && <form ref={form} className="gq-form" hidden={step!==3} onChange={updateFields} onSubmit={submit}><input type="hidden" name="id" value={selected.id} /><input type="hidden" name="quantity" value="1" /><fieldset disabled={busy}><h4>{selected.name.split('|')[0]}</h4>{gameAccountOptions(selected.options).other.length>0&&<SallaProductOptionsCore key={selected.id} ref={optionsRef} options={JSON.stringify(gameAccountOptions(selected.options).other)} productId={selected.id} productAvailable={!selected.is_out_of_stock} />}<GameAccountFields key={selected.id} product={selected} game={game.key} profile={verified} onChange={next=>{setFields(next);setConfirmed(false);}}/>

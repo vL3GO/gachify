@@ -14,7 +14,9 @@ export type GameKey = Game['key'];
 
 export function categoryId(game: Game, settings: object | undefined, installments = false): number {
   const raw = (settings as Record<string, unknown> | undefined)?.[`gachify_${installments ? 'installments' : 'category'}_${game.key}`];
-  const value = Number(raw ?? (installments ? game.installments : game.category));
+  const selected=Array.isArray(raw)?raw[0]:raw;
+  const picked=selected&&typeof selected==='object'?(selected as {value?:unknown;id?:unknown}).value??(selected as {id?:unknown}).id:selected;
+  const value = Number(picked ?? (installments ? game.installments : game.category));
   return Number.isSafeInteger(value) && value > 0 ? value : installments ? game.installments : game.category;
 }
 

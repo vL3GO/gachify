@@ -21,3 +21,7 @@ Verified on the demo store: both merchant-supplied European accounts returned ma
 - A local preview is not a published Salla deployment. The live storefront's theme and custom CSS/JS must remain unchanged until the migration is accepted.
 
 This is a migration candidate for demo review, not a claim that every screen has passed a pixel-for-pixel comparison.
+
+## Merchant editor blocks
+
+The home route now delegates to the engine's Home.Component. Gachify home content is registered as nine native editor blocks in twilight.json; absent blocks do not render their features. Blocks accept store category/product pickers through data. The header/footer/category presentation use theme-wide settings. CategoryIntro no longer mounts QuickTopup. Local twilight.preview.json is only a demo fixture and is not published.

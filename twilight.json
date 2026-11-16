@@ -493,83 +493,343 @@
         },
         {
             "id": "gachify_category_genshin",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف Genshin Impact",
-            "value": 1561699070,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_installments_genshin",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف أقساط Genshin Impact",
-            "value": 716349953,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_category_hsr",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف Honkai: Star Rail",
-            "value": 1267687825,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_installments_hsr",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف أقساط Honkai: Star Rail",
-            "value": 293078788,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_category_zzz",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف Zenless Zone Zero",
-            "value": 1518415309,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_installments_zzz",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف أقساط Zenless Zone Zero",
-            "value": 77578498,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_category_wuwa",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف Wuthering Waves",
-            "value": 311941823,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_installments_wuwa",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف أقساط Wuthering Waves",
-            "value": 541134604,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_category_marvel",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف Marvel Rivals",
-            "value": 1062284423,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
         },
         {
             "id": "gachify_installments_marvel",
-            "type": "number",
-            "format": "integer",
+            "type": "items",
+            "format": "dropdown-list",
             "label": "رقم تصنيف أقساط Marvel Rivals",
-            "value": 1915629069,
-            "required": false
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
+        },
+        {
+            "id": "gachify_show_header",
+            "label": "إظهار رأس قاتشفاي",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
+            "id": "gachify_show_footer",
+            "label": "إظهار تذييل قاتشفاي",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
+            "id": "gachify_back_top",
+            "label": "إظهار زر العودة للأعلى",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
+            "id": "gachify_category_intro",
+            "label": "إظهار بانر اللعبة في صفحة التصنيف",
+            "type": "items",
+            "format": "dropdown-list",
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
+        },
+        {
+            "id": "gachify_category_links",
+            "label": "إظهار روابط الألعاب في صفحة التصنيف",
+            "type": "items",
+            "format": "dropdown-list",
+            "required": false,
+            "source": "categories",
+            "multichoice": false,
+            "searchable": true,
+            "selected": [],
+            "options": []
+        },
+        {
+            "id": "gachify_logo",
+            "label": "شعار قاتشفاي",
+            "type": "string",
+            "format": "image",
+            "required": false,
+            "value": "https://api.gachify.sa/assets/revamp/logo.webp"
+        },
+        {
+            "id": "gachify_menu_games",
+            "type": "collection",
+            "format": "collection",
+            "label": "ألعاب قائمة رأس الصفحة",
+            "item_label": "لعبة",
+            "required": false,
+            "minLength": 0,
+            "maxLength": 5,
+            "value": [
+                {
+                    "gachify_menu_games.game": [
+                        {
+                            "value": "genshin"
+                        }
+                    ],
+                    "gachify_menu_games.category": [],
+                    "gachify_menu_games.installments": [],
+                    "gachify_menu_games.products": [],
+                    "gachify_menu_games.installment_products": []
+                },
+                {
+                    "gachify_menu_games.game": [
+                        {
+                            "value": "hsr"
+                        }
+                    ],
+                    "gachify_menu_games.category": [],
+                    "gachify_menu_games.installments": [],
+                    "gachify_menu_games.products": [],
+                    "gachify_menu_games.installment_products": []
+                },
+                {
+                    "gachify_menu_games.game": [
+                        {
+                            "value": "zzz"
+                        }
+                    ],
+                    "gachify_menu_games.category": [],
+                    "gachify_menu_games.installments": [],
+                    "gachify_menu_games.products": [],
+                    "gachify_menu_games.installment_products": []
+                },
+                {
+                    "gachify_menu_games.game": [
+                        {
+                            "value": "wuwa"
+                        }
+                    ],
+                    "gachify_menu_games.category": [],
+                    "gachify_menu_games.installments": [],
+                    "gachify_menu_games.products": [],
+                    "gachify_menu_games.installment_products": []
+                },
+                {
+                    "gachify_menu_games.game": [
+                        {
+                            "value": "marvel"
+                        }
+                    ],
+                    "gachify_menu_games.category": [],
+                    "gachify_menu_games.installments": [],
+                    "gachify_menu_games.products": [],
+                    "gachify_menu_games.installment_products": []
+                }
+            ],
+            "fields": [
+                {
+                    "id": "gachify_menu_games.game",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "اللعبة",
+                    "required": true,
+                    "multichoice": false,
+                    "selected": [],
+                    "options": [
+                        {
+                            "value": "genshin",
+                            "label": "Genshin Impact"
+                        },
+                        {
+                            "value": "hsr",
+                            "label": "Honkai: Star Rail"
+                        },
+                        {
+                            "value": "zzz",
+                            "label": "Zenless Zone Zero"
+                        },
+                        {
+                            "value": "wuwa",
+                            "label": "Wuthering Waves"
+                        },
+                        {
+                            "value": "marvel",
+                            "label": "Marvel Rivals"
+                        }
+                    ]
+                },
+                {
+                    "id": "gachify_menu_games.category",
+                    "label": "تصنيف الباقات العادية",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "categories",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "selected": [],
+                    "options": []
+                },
+                {
+                    "id": "gachify_menu_games.installments",
+                    "label": "تصنيف باقات التقسيط",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "categories",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "selected": [],
+                    "options": []
+                },
+                {
+                    "id": "gachify_menu_games.products",
+                    "label": "أو اختر باقات عادية محددة",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "products",
+                    "multichoice": true,
+                    "searchable": true,
+                    "required": false,
+                    "selected": [],
+                    "options": []
+                },
+                {
+                    "id": "gachify_menu_games.installment_products",
+                    "label": "أو اختر باقات تقسيط محددة",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "products",
+                    "multichoice": true,
+                    "searchable": true,
+                    "required": false,
+                    "selected": [],
+                    "options": []
+                }
+            ]
+        },
+        {
+            "id": "gachify_instagram",
+            "label": "رابط إنستغرام",
+            "type": "string",
+            "format": "url",
+            "required": false,
+            "value": "https://www.instagram.com/0Gachify/"
+        },
+        {
+            "id": "gachify_tiktok",
+            "label": "رابط تيك توك",
+            "type": "string",
+            "format": "url",
+            "required": false,
+            "value": "https://www.tiktok.com/@0Gachify"
         }
     ],
     "components": [
@@ -2355,11 +2615,702 @@
                     "maxLength": 10
                 }
             ]
+        },
+        {
+            "key": "ee761581-ad7d-4292-8160-ad2d314a145e",
+            "title": {
+                "ar": "شريط إعلانات قاتشفاي",
+                "en": "gachify announcement"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-announcement",
+            "fields": [
+                {
+                    "id": "text",
+                    "label": "نص الإعلان",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "كاش باك 1% على جميع الطلبات وخصم على السلة بمناسبة الإفتتاح!"
+                }
+            ]
+        },
+        {
+            "key": "6feda505-abd6-43eb-93a0-6282435d1eeb",
+            "title": {
+                "ar": "بانرات قاتشفاي والشخصيات",
+                "en": "gachify hero"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-hero",
+            "fields": [
+                {
+                    "id": "title",
+                    "label": "العنوان الرئيسي",
+                    "type": "string",
+                    "format": "textarea",
+                    "required": false,
+                    "value": "وجهتك لشحن\nألعابك المفضلة"
+                },
+                {
+                    "id": "subtitle",
+                    "label": "الوصف",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "اختر لعبتك وباقتك، والباقي علينا."
+                },
+                {
+                    "id": "button_text",
+                    "label": "نص الزر",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "استعرض باقات الألعاب ←"
+                },
+                {
+                    "id": "button_url",
+                    "label": "رابط الزر",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "#gr-games"
+                },
+                {
+                    "id": "image",
+                    "label": "صورة البانر الرئيسي",
+                    "type": "string",
+                    "format": "image",
+                    "required": false,
+                    "value": "https://api.gachify.sa/assets/revamp/hero-main-v6.webp"
+                }
+            ]
+        },
+        {
+            "key": "e6bf33b0-a929-4eff-8084-60b0ee749ae8",
+            "title": {
+                "ar": "الشحن السريع — قاتشفاي",
+                "en": "gachify quick topup"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-quick-topup",
+            "fields": [
+                {
+                    "id": "title",
+                    "label": "عنوان العنصر",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "الشحن السريع"
+                },
+                {
+                    "id": "games",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "الألعاب والتصنيفات والمنتجات",
+                    "item_label": "لعبة",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 5,
+                    "value": [
+                        {
+                            "games.game": [
+                                {
+                                    "value": "genshin"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "hsr"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "zzz"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "wuwa"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "marvel"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "games.game",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "label": "اللعبة",
+                            "required": true,
+                            "multichoice": false,
+                            "selected": [],
+                            "options": [
+                                {
+                                    "value": "genshin",
+                                    "label": "Genshin Impact"
+                                },
+                                {
+                                    "value": "hsr",
+                                    "label": "Honkai: Star Rail"
+                                },
+                                {
+                                    "value": "zzz",
+                                    "label": "Zenless Zone Zero"
+                                },
+                                {
+                                    "value": "wuwa",
+                                    "label": "Wuthering Waves"
+                                },
+                                {
+                                    "value": "marvel",
+                                    "label": "Marvel Rivals"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "games.category",
+                            "label": "تصنيف الباقات العادية",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "categories",
+                            "multichoice": false,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.installments",
+                            "label": "تصنيف باقات التقسيط",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "categories",
+                            "multichoice": false,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.products",
+                            "label": "أو اختر باقات عادية محددة",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "products",
+                            "multichoice": true,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.installment_products",
+                            "label": "أو اختر باقات تقسيط محددة",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "products",
+                            "multichoice": true,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "c3d7f42e-3f9f-454e-9f2f-bee3207fcb91",
+            "title": {
+                "ar": "تبويبات باقات الألعاب — قاتشفاي",
+                "en": "gachify packages"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-packages",
+            "fields": [
+                {
+                    "id": "title",
+                    "label": "عنوان القسم",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": ""
+                },
+                {
+                    "id": "installments",
+                    "label": "عرض باقات التقسيط",
+                    "type": "boolean",
+                    "format": "switch",
+                    "required": false,
+                    "value": false
+                },
+                {
+                    "id": "games",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "الألعاب والتصنيفات والمنتجات",
+                    "item_label": "لعبة",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 5,
+                    "value": [
+                        {
+                            "games.game": [
+                                {
+                                    "value": "genshin"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "hsr"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "zzz"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "wuwa"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "marvel"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "games.game",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "label": "اللعبة",
+                            "required": true,
+                            "multichoice": false,
+                            "selected": [],
+                            "options": [
+                                {
+                                    "value": "genshin",
+                                    "label": "Genshin Impact"
+                                },
+                                {
+                                    "value": "hsr",
+                                    "label": "Honkai: Star Rail"
+                                },
+                                {
+                                    "value": "zzz",
+                                    "label": "Zenless Zone Zero"
+                                },
+                                {
+                                    "value": "wuwa",
+                                    "label": "Wuthering Waves"
+                                },
+                                {
+                                    "value": "marvel",
+                                    "label": "Marvel Rivals"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "games.category",
+                            "label": "تصنيف الباقات العادية",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "categories",
+                            "multichoice": false,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.installments",
+                            "label": "تصنيف باقات التقسيط",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "categories",
+                            "multichoice": false,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.products",
+                            "label": "أو اختر باقات عادية محددة",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "products",
+                            "multichoice": true,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.installment_products",
+                            "label": "أو اختر باقات تقسيط محددة",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "products",
+                            "multichoice": true,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "85536c6b-158b-4d28-b1af-c03a484192ba",
+            "title": {
+                "ar": "روابط الألعاب — قاتشفاي",
+                "en": "gachify game links"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-game-links",
+            "fields": [
+                {
+                    "id": "games",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "الألعاب والتصنيفات والمنتجات",
+                    "item_label": "لعبة",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 5,
+                    "value": [
+                        {
+                            "games.game": [
+                                {
+                                    "value": "genshin"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "hsr"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "zzz"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "wuwa"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        },
+                        {
+                            "games.game": [
+                                {
+                                    "value": "marvel"
+                                }
+                            ],
+                            "games.category": [],
+                            "games.installments": [],
+                            "games.products": [],
+                            "games.installment_products": []
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "games.game",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "label": "اللعبة",
+                            "required": true,
+                            "multichoice": false,
+                            "selected": [],
+                            "options": [
+                                {
+                                    "value": "genshin",
+                                    "label": "Genshin Impact"
+                                },
+                                {
+                                    "value": "hsr",
+                                    "label": "Honkai: Star Rail"
+                                },
+                                {
+                                    "value": "zzz",
+                                    "label": "Zenless Zone Zero"
+                                },
+                                {
+                                    "value": "wuwa",
+                                    "label": "Wuthering Waves"
+                                },
+                                {
+                                    "value": "marvel",
+                                    "label": "Marvel Rivals"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "games.category",
+                            "label": "تصنيف الباقات العادية",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "categories",
+                            "multichoice": false,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.installments",
+                            "label": "تصنيف باقات التقسيط",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "categories",
+                            "multichoice": false,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.products",
+                            "label": "أو اختر باقات عادية محددة",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "products",
+                            "multichoice": true,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        },
+                        {
+                            "id": "games.installment_products",
+                            "label": "أو اختر باقات تقسيط محددة",
+                            "type": "items",
+                            "format": "dropdown-list",
+                            "source": "products",
+                            "multichoice": true,
+                            "searchable": true,
+                            "required": false,
+                            "selected": [],
+                            "options": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "7c1e817d-57f3-405e-ba1d-402cd8e10538",
+            "title": {
+                "ar": "بانر صورة وروابط — قاتشفاي",
+                "en": "gachify image banner"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-image-banner",
+            "fields": [
+                {
+                    "id": "image",
+                    "label": "الصورة",
+                    "type": "string",
+                    "format": "image",
+                    "required": false,
+                    "value": "https://cdn.files.salla.network/other/829718970/e782f2ad-453b-4f23-820d-5d32c08c17c8-original.webp"
+                },
+                {
+                    "id": "alt",
+                    "label": "وصف الصورة",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "اشحن ألعابك وقسّط مع تمارا"
+                },
+                {
+                    "id": "url",
+                    "label": "رابط عند الضغط",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": ""
+                }
+            ]
+        },
+        {
+            "key": "56dacee5-606a-4004-b309-e916f554ecc4",
+            "title": {
+                "ar": "فاصل قاتشفاي",
+                "en": "gachify separator"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-separator",
+            "fields": []
+        },
+        {
+            "key": "8bfb4601-1095-4e10-8054-8990c2a12886",
+            "title": {
+                "ar": "الأسئلة وطريقة الشحن — قاتشفاي",
+                "en": "gachify help"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-help",
+            "fields": [
+                {
+                    "id": "title",
+                    "label": "عنوان القسم",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "معلومات وطريقة الشحن"
+                },
+                {
+                    "id": "eyebrow",
+                    "label": "نص أعلى العنوان",
+                    "type": "string",
+                    "format": "text",
+                    "required": false,
+                    "value": "نرتبها لك"
+                },
+                {
+                    "id": "questions",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "الأسئلة",
+                    "item_label": "سؤال",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 20,
+                    "value": [
+                        {
+                            "questions.question": "كيف أختار الباقة؟",
+                            "questions.answer": "اختر لعبتك ثم الباقة المناسبة. راجع تفاصيل المنتج لمعرفة الكمية وطريقة الشحن."
+                        },
+                        {
+                            "questions.question": "كيف أتأكد من حسابي؟",
+                            "questions.answer": "طابق رقم اللاعب UID والسيرفر مع بيانات حسابك داخل اللعبة قبل الدفع."
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "questions.question",
+                            "label": "السؤال",
+                            "type": "string",
+                            "format": "text",
+                            "required": false,
+                            "value": ""
+                        },
+                        {
+                            "id": "questions.answer",
+                            "label": "الإجابة",
+                            "type": "string",
+                            "format": "textarea",
+                            "required": false,
+                            "value": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "2e7f7e41-b5af-4bb2-a620-431e04a7249a",
+            "title": {
+                "ar": "متابعة آخر طلب — قاتشفاي",
+                "en": "gachify recent order"
+            },
+            "icon": "sicon-layout",
+            "path": "home.gachify-recent-order",
+            "fields": []
         }
     ],
     "support_url": "https://gachify.sa",
     "description": {
-        "ar": null,
-        "en": null
+        "ar": "ثيم قاتشفاي الخاص لشحن الألعاب مع عناصر قابلة للإضافة والترتيب والربط من محرر سلة.",
+        "en": "Private Gachify game top-up theme with configurable, reorderable merchant editor blocks."
     }
 }

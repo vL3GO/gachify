@@ -148,7 +148,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
         className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
         suppressHydrationWarning
       >
-        <GachifyHeader />
+        {theme?.settings?.gachify_show_header!==false&&<GachifyHeader />}
 
         <main id="main-content" className="flex-1">
           {children}
@@ -157,12 +157,12 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
             once the SDK is ready, which can be before a boundary hydrates, and some insert next
             to `.store-footer` (a "recently viewed" section on agran): inside a boundary still
             waiting, React found their nodes, failed to hydrate (React #418) and dropped them. */}
-        <GachifyFooter />
+        {theme?.settings?.gachify_show_footer!==false&&<GachifyFooter />}
 
       </div>
 
       <GlobalModals />
-      <BackToTop />
+      {theme?.settings?.gachify_back_top!==false&&<BackToTop />}
     </>
   );
 }
