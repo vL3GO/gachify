@@ -12,7 +12,7 @@ The Vite development server forwards only three named Gachify API paths. It send
 
 ## Review before activation
 
-Verified on the demo store: both merchant-supplied European accounts returned matching UID/game/server from the existing validation service; Genshin validation also passed in the React UI. Both the product form and quick top-up added the selected demo package with its UID/server intact. The demo cart showed two test lines totaling SAR 6; no order or payment was submitted. A synthetic wish file imported successfully, manual pity 43 produced 47 remaining pulls / 7,520 currency, and the synthetic account was removed afterwards. Merchant account identifiers are not stored in this repository.
+Verified on the demo store: both merchant-supplied European accounts returned matching UID/game/server from the existing validation service; Genshin validation also passed in the React UI. Both the product form and quick top-up added the selected demo package with its UID/server intact. The demo cart showed two test lines totaling SAR 6; no order or payment was submitted. Repeat-last-package, guest account save/refill and removing that test shortcut passed in the browser. A synthetic wish file imported successfully, manual pity 43 produced 47 remaining pulls / 7,520 currency, and the synthetic account was removed afterwards. Merchant account identifiers are not stored in this repository.
 
 - Compare every game/category and product page against the existing store on desktop and mobile, including login-based packages and installment categories.
 - Verify saved accounts while signed into a customer account on the real store domain. Demo/local origins are not enabled for that service.

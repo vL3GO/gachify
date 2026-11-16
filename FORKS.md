@@ -1,5 +1,7 @@
 # Engine forks
 
+The Gachify migration adds a native header/footer and back-to-top control in `ThemeLayout`; the former mobile bar/account sheets are no longer mounted. Game products use native package cards and verified React-owned UID/server controls. Cart items keep the engine cart behavior with Gachify package artwork and internal product links. The original fork descriptions below record the starter baseline; see [GACHIFY-MIGRATION.md](GACHIFY-MIGRATION.md) for the current migration and validation scope.
+
 These theme components are copies of engine components, changed for Raed. The engine does not
 update them, so each upgrade of `@salla.sa/twilight-theme-engine` can leave them behind. This file
 records where each one came from, so you can see what changed upstream.
