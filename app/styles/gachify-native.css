@@ -106,3 +106,5 @@ html body.theme-gachify.gachify-revamp .gr-world-arrow{font-weight:600}
 
 html body.theme-gachify.gachify-revamp .gr-world-copy strong{font-weight:900!important}html body.theme-gachify.gachify-revamp .gr-world-copy bdi{font-weight:600!important}
 @media(max-width:600px){html body.theme-gachify.gachify-revamp .gr-world-tab>.gr-world-art,html body.theme-gachify.gachify-revamp .gr-world-tab>.gr-world-copy{font-size:12px!important;font-weight:700!important;line-height:1.4!important}html body.theme-gachify.gachify-revamp .gr-world-tab :is(bdi,.gr-world-arrow){font-weight:700!important}}
+html body.theme-gachify.gachify-revamp .aali-products-tabs .tabs.gachify-game-tab-list,nav.gr-worlds{scrollbar-width:none!important;-ms-overflow-style:none}
+html body.theme-gachify.gachify-revamp .aali-products-tabs .tabs.gachify-game-tab-list::-webkit-scrollbar,nav.gr-worlds::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
