@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 import { render, waitFor, fireEvent } from '@testing-library/react';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { AddToCartForm } from '../../../app/components/product/AddToCartForm';
+vi.mock('@salla.sa/twilight-theme-engine/hooks/useUser',()=>({useUser:()=>({isLoggedIn:false})}));
 
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({
@@ -54,6 +55,22 @@ const makeProduct = (overrides: Partial<Product> = {}): Product =>
 
 const quantityHost = (container: HTMLElement) =>
   container.querySelector('salla-quantity-input') as HTMLElement | null;
+
+describe('Gachify required account verification',()=>{
+  it('blocks both cart submit and the quick-buy widget before verification',async()=>{
+    const onSubmit=vi.fn();
+    Object.assign(window,{salla:{form:{onSubmit},config:{get:()=>''}}});
+    const {container}=render(<AddToCartForm product={makeProduct({name:'Genshin Impact',options:[{id:1,name:'UID',type:'text',required:true}]})}/>);
+    await waitFor(()=>expect(container.querySelector('form')).toBeTruthy());
+    const form=container.querySelector('form')!;
+    fireEvent.submit(form);
+    expect(onSubmit).not.toHaveBeenCalled();
+    const quickBuy=document.createElement('salla-mini-checkout-widget'),click=vi.fn();
+    quickBuy.addEventListener('click',click);form.append(quickBuy);
+    fireEvent.click(quickBuy);
+    expect(click).not.toHaveBeenCalled();
+  });
+});
 
 describe('AddToCartForm quantity field', () => {
   it('puts name and max on the salla-quantity-input host as attributes', async () => {

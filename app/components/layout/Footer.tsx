@@ -123,7 +123,7 @@ function FooterSbc({ dark }: { dark: boolean }) {
 }
 
 /** Trust badges, the tax registration and the SBC badge, side by side (wrapping on narrow columns). */
-function FooterTrust({ dark, centered }: { dark: boolean; centered: boolean }) {
+export function FooterTrust({ dark, centered }: { dark: boolean; centered: boolean }) {
   return (
     <div
       data-testid="store-footer-trust"
@@ -145,7 +145,7 @@ function FooterTrust({ dark, centered }: { dark: boolean; centered: boolean }) {
  * layout's inline row has none. Nothing shows once the footer menu comes back
  * empty.
  */
-function FooterLinksMenu({
+export function FooterLinksMenu({
   inSheet,
   className,
   heading,
@@ -222,7 +222,7 @@ function FooterLogo({ className }: { className: string }) {
 
 /** Merchant-authored description HTML -- mirrors the Twig theme's
  *  `store.description|raw`. Renders nothing when the store has none set. */
-function FooterDescription({ className }: { className: string }) {
+export function FooterDescription({ className }: { className: string }) {
   const { store } = useTwilight();
   if (!store.description) return null;
   return (

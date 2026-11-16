@@ -6,6 +6,7 @@ import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
 import { SallaCartItemOffers } from '@salla.sa/twilight-components-react/cart-item-offers';
 import { Delete01Icon, MinusIcon, PlusIcon } from '../icons';
 import { ProductOptionsPanel, type PanelOption } from '../common/ProductOptionsPanel';
+import { detectGame,packImage } from '../../lib/gachify';
 
 interface CartItemProps {
   item: CartItemType;
@@ -154,7 +155,7 @@ function CartItemInfo({ item }: { item: CartItemType }) {
   return (
     <div className="space-y-1">
       <div className="text-gray-900 leading-6 text-lg font-bold">
-        <Link to={item.url} className="text-base">
+        <Link to={`/-/p${item.product_id}`} className="text-base">
           {item.product_name}
         </Link>
       </div>
@@ -318,6 +319,8 @@ export function CartItem({ item, isFirst = false, onMutated }: CartItemProps) {
   if (removed) return null;
 
   const isFreeProduct = toNumber(item.price) === 0 && item.has_discount;
+  const game=detectGame(item.product_name);
+  const image=game?packImage(game.key,item.product_name,item.product_image):item.product_image;
 
   return (
     <form ref={formRef} onChange={handleChange} id={`item-${item.id}`}>
@@ -326,9 +329,9 @@ export function CartItem({ item, isFirst = false, onMutated }: CartItemProps) {
 
         <div className="md:flex rtl:space-x-reverse md:space-x-12 items-start justify-between mb-4 last:mb-0">
           <div className="flex flex-1 rtl:space-x-reverse space-x-4">
-            <Link to={item.url} className="relative overflow-hidden shrink-0">
+            <Link to={`/-/p${item.product_id}`} className="relative overflow-hidden shrink-0">
               <Image
-                src={item.product_image}
+                src={image}
                 alt={item.product_name}
                 className="flex-none w-24 h-20 object-center object-cover"
                 aspectRatio="6/5"

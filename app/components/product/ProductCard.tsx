@@ -6,6 +6,8 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { registerNativeBookingHook } from '../../lib/nativeBooking';
 import { withImageFallback } from '../../lib/productImage';
 import { WishlistHeartButton } from './WishlistHeartButton';
+import { PackageCard } from '../gachify/PackageCard';
+import { detectGame } from '../../lib/gachify';
 
 type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 
@@ -34,6 +36,11 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
  * Styling: `04-components/product.scss`.
  */
 export function ProductCard(props: ProductCardProps) {
+  const game=detectGame(props.product.name);
+  return game?<PackageCard product={props.product} game={game.key}/>:<StoreProductCard {...props}/>;
+}
+
+function StoreProductCard(props: ProductCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
   const { product, isPlaceholder } = useMemo(

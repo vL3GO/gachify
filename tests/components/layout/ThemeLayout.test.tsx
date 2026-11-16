@@ -21,7 +21,9 @@ vi.mock('@salla.sa/twilight-theme-engine/hooks/useUser', () => ({
   useUser: () => ({ isLoggedIn: true }),
 }));
 vi.mock('../../../app/components/layout/Footer', () => ({ Footer: () => <footer /> }));
+vi.mock('../../../app/components/gachify/Footer', () => ({ GachifyFooter: () => <footer /> }));
 vi.mock('../../../app/components/layout/Header', () => ({ Header: () => null }));
+vi.mock('../../../app/components/gachify/Header', () => ({ GachifyHeader: () => null }));
 vi.mock('../../../app/components/layout/ImportantLinksSheet', () => ({
   ImportantLinksSheet: () => null,
 }));

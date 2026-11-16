@@ -474,6 +474,102 @@
             "required": false,
             "value": false,
             "selected": false
+        },
+        {
+            "id": "gachify_announcement",
+            "type": "string",
+            "format": "text",
+            "label": "نص شريط الإعلان",
+            "value": "كاش باك 1% على جميع الطلبات وخصم على السلة بمناسبة الإفتتاح!",
+            "required": false
+        },
+        {
+            "id": "gachify_pity_url",
+            "type": "string",
+            "format": "text",
+            "label": "رابط صفحة سجل السحبات",
+            "value": "/pity/page-617677612",
+            "required": false
+        },
+        {
+            "id": "gachify_category_genshin",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف Genshin Impact",
+            "value": 1561699070,
+            "required": false
+        },
+        {
+            "id": "gachify_installments_genshin",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف أقساط Genshin Impact",
+            "value": 716349953,
+            "required": false
+        },
+        {
+            "id": "gachify_category_hsr",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف Honkai: Star Rail",
+            "value": 1267687825,
+            "required": false
+        },
+        {
+            "id": "gachify_installments_hsr",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف أقساط Honkai: Star Rail",
+            "value": 293078788,
+            "required": false
+        },
+        {
+            "id": "gachify_category_zzz",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف Zenless Zone Zero",
+            "value": 1518415309,
+            "required": false
+        },
+        {
+            "id": "gachify_installments_zzz",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف أقساط Zenless Zone Zero",
+            "value": 77578498,
+            "required": false
+        },
+        {
+            "id": "gachify_category_wuwa",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف Wuthering Waves",
+            "value": 311941823,
+            "required": false
+        },
+        {
+            "id": "gachify_installments_wuwa",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف أقساط Wuthering Waves",
+            "value": 541134604,
+            "required": false
+        },
+        {
+            "id": "gachify_category_marvel",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف Marvel Rivals",
+            "value": 1062284423,
+            "required": false
+        },
+        {
+            "id": "gachify_installments_marvel",
+            "type": "number",
+            "format": "integer",
+            "label": "رقم تصنيف أقساط Marvel Rivals",
+            "value": 1915629069,
+            "required": false
         }
     ],
     "components": [

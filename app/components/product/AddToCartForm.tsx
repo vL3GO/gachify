@@ -1,3 +1,6 @@
+import { GameAccountFields,gameAccountOptions } from '../gachify/GameAccountFields';
+import { AccountVerification } from '../gachify/AccountVerification';
+import { accountFields, detectGame, verificationMatches, type GameProfile } from '../../lib/gachify';
 import { SallaAddProductButton } from '@salla.sa/twilight-components-react/add-product-button';
 import { SallaButton } from '@salla.sa/twilight-components-react/button';
 import { SallaCountDown } from '@salla.sa/twilight-components-react/count-down';
@@ -406,6 +409,11 @@ export function AddToCartForm({
 }: AddToCartFormProps) {
   const [activeCollapse, setActiveCollapse] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const [account, setAccount] = useState({uid:'',server:''});
+  const [verified, setVerified] = useState<GameProfile|null>(null);
+  const game = detectGame(product.name);
+  const verifyUid = !!game && !!product.options?.some(option => /uid|رقم\s*اللاعب/i.test(String(option.name)) && option.required);
+
   // Replays the little pulse whenever the figures change (quantity / options).
   const priceBump = usePriceBump(
     product.sale_price,
@@ -434,8 +442,8 @@ export function AddToCartForm({
   // stable ref: an inline arrow re-runs on every render and resets the user's selection
   const optionsRef = useCallback(
     (el: { setOptionsData?: (data: never[]) => void } | null) =>
-      void el?.setOptionsData?.(product.options as never[]),
-    [product.options]
+      void el?.setOptionsData?.((game ? gameAccountOptions(product.options).other : product.options) as never[]),
+    [product.options, game]
   );
 
   // salla-product-options reads its `options` prop only in its constructor (no
@@ -469,25 +477,28 @@ export function AddToCartForm({
       className="form product-form mt-6 flex flex-col gap-8"
       encType="multipart/form-data"
       method="post"
-      onClickCapture={handleQuickBuyClick}
-      onSubmit={handleSubmit}
-      onChange={handleChange}
+      onClickCapture={event=>{if(verifyUid&&game&&isQuickBuyClick(event)&&!verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))){event.preventDefault();event.stopPropagation();return;}handleQuickBuyClick(event);}}
+      onSubmit={event => { if(verifyUid && game && !verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))){event.preventDefault(); return;} handleSubmit(event); }}
+      onChange={event => { setAccount(accountFields(event.currentTarget, product.options)); handleChange(event); }}
     >
       <input type="hidden" name="id" value={product.id} />
 
       {formStartSlot}
 
-      {optionsReady && product.options && product.options.length > 0 && (
+      {optionsReady && product.options && (game ? gameAccountOptions(product.options).other.length : product.options.length) > 0 && (
         <ProductOptionsPanel options={product.options as PanelOption[]}>
           <SallaProductOptions
             key={product.id}
             // constructor-only options parse: push data via ref on client remount
             ref={optionsRef}
-            options={JSON.stringify(product.options)}
+            options={JSON.stringify(game ? gameAccountOptions(product.options).other : product.options)}
             productId={product.id}
           />
         </ProductOptionsPanel>
       )}
+
+      {optionsReady && game && <GameAccountFields key={product.id} product={product} game={game.key} profile={verified} onChange={setAccount} />}
+      {verifyUid && game && <AccountVerification game={game.key} {...account} onVerified={setVerified} />}
 
       {product.has_bundle_products && (
         <SallaMultipleBundleProduct bundleSections={JSON.stringify(product)} />

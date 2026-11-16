@@ -13,6 +13,7 @@ module.exports = {
   important: false,
   content: [
     './app/**/*.{js,ts,jsx,tsx,scss,css}',
+    '!./app/styles/gachify-original.css',
     engineContent,
     // SSR'd skeletons and wrapper markup carry `s-*` classes; scan the package that
     // renders them. Twilight web components ship their own CSS since 2.14.538

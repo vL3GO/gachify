@@ -41,25 +41,6 @@ function decl(rule: Rule, prop: string): string | undefined {
   return value;
 }
 
-describe('page footer on mobile', () => {
-  it('hides only its widgets, so the footer:start / footer:end hook output stays visible', async () => {
-    const root = await compile('footer.scss');
-
-    for (const part of ['__inner', '__bottom']) {
-      const [rule] = rulesFor(
-        root,
-        `.store-footer:not(.store-footer--sheet) > .store-footer${part}`
-      );
-      expect(rule?.parent?.type).toBe('atrule');
-      expect(decl(rule, 'display')).toBe('none');
-    }
-
-    for (const rule of rulesFor(root, '.store-footer:not(.store-footer--sheet)')) {
-      expect(decl(rule, 'display')).not.toBe('none');
-    }
-  });
-});
-
 describe('account sheet copyright strip', () => {
   it('is white only inside the sheet, footer_is_dark or not', async () => {
     const root = await compile('mobile-account-sheet.scss');

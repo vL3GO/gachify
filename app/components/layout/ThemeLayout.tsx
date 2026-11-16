@@ -1,21 +1,18 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { GachifyHeader } from '../gachify/Header';
+import { BackToTop } from '../gachify/BackToTop';
+import { useDocumentClass } from '@salla.sa/twilight-theme-engine/hooks/useDocumentClass';
+import { lazy, Suspense, useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { useRouterState } from '@tanstack/react-router';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
-import { Footer } from './Footer';
-import { Header } from './Header';
-import { ImportantLinksSheet } from './ImportantLinksSheet';
-import { MobileAccountSheet } from './MobileAccountSheet';
-import { MobileBottomBar } from './MobileBottomBar';
-import { MobilePageTitleBar } from './MobilePageTitleBar';
+import { GachifyFooter } from '../gachify/Footer';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
- * `app/routes/__root.tsx` to swap in the rebuilt {@link Header} and the same
+ * `app/routes/__root.tsx` to swap in the Gachify header and the same
  * global modals (offer / login / scopes) as the engine's `MasterLayout`.
  *
  * `Footer` is a fork of the engine's (`./Footer`, see `FORKS.md`) for its contacts
@@ -128,26 +125,7 @@ function GlobalModals() {
 
 export function ThemeLayout({ children }: ThemeLayoutProps) {
   const { theme } = useTwilight();
-  // Owned here so the header's nav drawer and the mobile bottom bar's Categories
-  // tab drive the same slide-in panel.
-  const [navOpen, setNavOpen] = useState(false);
-  // The mobile bottom bar's My Account tab opens this sheet (the customer's
-  // links, settings, contacts and the footer widgets, which the page footer
-  // doesn't show on mobile).
-  const [accountOpen, setAccountOpen] = useState(false);
-  // Its own "Important links" row opens this one in turn -- a second
-  // full-screen sheet for the footer menu, not a drill-in within the first.
-  const [importantLinksOpen, setImportantLinksOpen] = useState(false);
-
-  // Close every sheet/drawer on any route change — a bottom-bar tab (Home,
-  // Cart) or a link inside one of them navigates without touching their own
-  // state, so they would otherwise stay open over the new page.
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  useEffect(() => {
-    setNavOpen(false);
-    setAccountOpen(false);
-    setImportantLinksOpen(false);
-  }, [pathname]);
+  useDocumentClass({body:{class:'gachify-revamp theme-gachify'}});
 
   // Fill the web components' strings the store's pack lacks from the theme's
   // locale files, each time a pack loads (`subscribe` also runs at once when one already has).
@@ -170,8 +148,8 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
         className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
         suppressHydrationWarning
       >
-        <Header navOpen={navOpen} onNavOpenChange={setNavOpen} />
-        <MobilePageTitleBar />
+        <GachifyHeader />
+
         <main id="main-content" className="flex-1">
           {children}
         </main>
@@ -179,30 +157,12 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
             once the SDK is ready, which can be before a boundary hydrates, and some insert next
             to `.store-footer` (a "recently viewed" section on agran): inside a boundary still
             waiting, React found their nodes, failed to hydrate (React #418) and dropped them. */}
-        <Footer />
-        <MobileBottomBar
-          navOpen={navOpen}
-          onOpenNav={() => setNavOpen(true)}
-          onCloseNav={() => setNavOpen(false)}
-          accountOpen={accountOpen}
-          onAccountOpenChange={setAccountOpen}
-          secondSheetOpen={importantLinksOpen}
-          onCloseSecondSheet={() => setImportantLinksOpen(false)}
-        />
+        <GachifyFooter />
+
       </div>
 
-      <MobileAccountSheet
-        open={accountOpen}
-        onClose={() => setAccountOpen(false)}
-        onOpenImportantLinks={() => {
-          setAccountOpen(false);
-          setImportantLinksOpen(true);
-        }}
-      />
-
-      <ImportantLinksSheet open={importantLinksOpen} onClose={() => setImportantLinksOpen(false)} />
-
       <GlobalModals />
+      <BackToTop />
     </>
   );
 }

@@ -1,0 +1,23 @@
+# Gachify React migration
+
+Theme-owned React components implement the Gachify header/footer, home, category introduction, package cards, quick top-up, account verification, saved game accounts, search and wish history. Salla still owns authentication, cart, product options, pricing and checkout.
+
+The wish parser, merge rules, import paging and guarantee calculations come from the original deployed Gachify script. They are isolated in `app/lib/gachifyPity.js`; the original imperative UI is not executed. The existing wish backup format and local storage key are preserved.
+
+## Preview
+
+Run the official `salla theme dev --store <demo-store-id>` or `salla theme preview --store <demo-store-id>`. Local category mappings belong in ignored `twilight.preview.json`; production defaults in `twilight.json` retain the existing Gachify category IDs.
+
+The Vite development server forwards only three named Gachify API paths. It sends no browser credentials and no fabricated store origin. Production bundles call `https://api.gachify.sa` directly. Saved customer accounts continue to use the original origin-restricted service directly; guest accounts can be tested locally without changing the service's customer-data access rules.
+
+## Review before activation
+
+Verified on the demo store: both merchant-supplied European accounts returned matching UID/game/server from the existing validation service; Genshin validation also passed in the React UI. Both the product form and quick top-up added the selected demo package with its UID/server intact. The demo cart showed two test lines totaling SAR 6; no order or payment was submitted. A synthetic wish file imported successfully, manual pity 43 produced 47 remaining pulls / 7,520 currency, and the synthetic account was removed afterwards. Merchant account identifiers are not stored in this repository.
+
+- Compare every game/category and product page against the existing store on desktop and mobile, including login-based packages and installment categories.
+- Verify saved accounts while signed into a customer account on the real store domain. Demo/local origins are not enabled for that service.
+- Verify the recent-order banner with actual pending and completed orders; it does not infer payment from missing totals.
+- Verify full wish-history imports and optional leaderboard participation with user-provided data. Import URLs are never persisted in quick top-up history.
+- A local preview is not a published Salla deployment. The live storefront's theme and custom CSS/JS must remain unchanged until the migration is accepted.
+
+This is a migration candidate for demo review, not a claim that every screen has passed a pixel-for-pixel comparison.

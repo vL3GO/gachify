@@ -1,3 +1,4 @@
+import { CategoryIntro } from '../gachify/CategoryIntro';
 import { useState, useRef, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
@@ -538,6 +539,7 @@ export function ProductListPage({
       className="container px-2.5 mb-10"
       data-source={isReorder ? 'reorder' : undefined}
     >
+      <CategoryIntro />
       {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}
 
       {/* Twig `brands/single.twig` hooks around the brand header, for apps that target them */}

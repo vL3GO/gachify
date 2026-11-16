@@ -10,3 +10,6 @@ coverage/
 tsconfig.tsbuildinfo
 .tanstack/
 app/routeTree.gen.ts
+
+# Store-specific local test configuration
+twilight.preview.json

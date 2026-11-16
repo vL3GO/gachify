@@ -1,9 +1,17 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type ProxyOptions } from 'vite';
 import { twilightReact } from '@salla.sa/twilight-theme-engine/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import path from 'path';
 
 export default defineConfig(async () => ({
+  server: {
+    // Local development only. These public API endpoints support server-to-server
+    // calls; forward no shopper credentials and do not impersonate a store origin.
+    proxy: Object.fromEntries(['validate-uid.php','pity-import.php','community.php'].map(file=>[
+      `/__gachify/${file}`,
+      {target:'https://api.gachify.sa',changeOrigin:true,rewrite:()=>`/${file}`,configure(proxy){proxy.on('proxyReq',request=>{for(const header of ['origin','referer','cookie','authorization'])request.removeHeader(header);});}} satisfies ProxyOptions,
+    ])),
+  },
   plugins: [
     // twilightReact() registers and configures the SSR runtime, so a theme
     // configures no server runtime of its own.
