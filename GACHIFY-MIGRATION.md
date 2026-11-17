@@ -25,3 +25,5 @@ This is a migration candidate for demo review, not a claim that every screen has
 ## Merchant editor blocks
 
 The home route now delegates to the engine's Home.Component. Gachify home content is registered as nine native editor blocks in twilight.json; absent blocks do not render their features. Blocks accept store category/product pickers through data. The header/footer/category presentation use theme-wide settings. CategoryIntro no longer mounts QuickTopup. Local twilight.preview.json is only a demo fixture and is not published.
+
+With engine 1.0.179, Salla's settings endpoint accepts the theme version but returns HTTP 417 when the draft name is also sent. The root bootstrap therefore omits the draft only while loading server settings, then restores it before the page loads the merchant's placed blocks. SSR stays enabled; installed stores without a draft keep the engine's normal behavior. The category intro and category links controls are boolean switches, not category pickers.

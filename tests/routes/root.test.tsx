@@ -18,8 +18,9 @@ vi.mock('@salla.sa/twilight-theme-engine', () => ({
   TwilightProvider: ({ children }: { children?: unknown }) => children,
 }));
 vi.mock('@salla.sa/twilight-theme-engine/tanstack', () => ({
-  createTwilightRootRoute: () => (options: unknown) => options,
+  createTwilightRootRoute: () => (options: object) => ({ options: { beforeLoad: () => undefined, ...options } }),
   getTwilightContext: () => ({ locale: 'ar', dir: 'rtl' }),
+  updateTwilightContext: vi.fn(),
   ThemeStylesheet: (props: ThemeStylesheetProps) => {
     rendered.stylesheet = props;
     return null;
@@ -36,7 +37,7 @@ vi.mock('../../app/styles/critical-product.scss?inline', () => ({ default: '.pdp
 describe('root head', () => {
   it('paints the home and product pages from their own critical CSS', async () => {
     const { Route } = await import('../../app/routes/__root');
-    const Shell = (Route as unknown as { shellComponent: ComponentType }).shellComponent;
+    const Shell = (Route as unknown as { options: { shellComponent: ComponentType } }).options.shellComponent;
 
     renderToString(<Shell />);
 

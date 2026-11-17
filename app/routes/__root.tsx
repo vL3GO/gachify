@@ -12,6 +12,7 @@ import themeTranslations from 'virtual:twilight/theme-translations';
 import devSchema from 'virtual:twilight/schema';
 import { ThemeLayout } from '../components/layout/ThemeLayout';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../lib/routeIds';
+import { withVersionSettings } from '../lib/versionSettings';
 import appCssUrl from '../styles/app.css?url';
 import gachifyCssUrl from '../styles/gachify-skin.css?url';
 import homeCriticalCss from '../styles/critical.scss?inline';
@@ -26,7 +27,9 @@ const DevSettingsWidget = import.meta.env.DEV
     )
   : null;
 
+const loadRoot=createTwilightRootRoute()({}).options.beforeLoad;
 export const Route = createTwilightRootRoute()({
+  beforeLoad:(ctx:Parameters<NonNullable<typeof loadRoot>>[0])=>withVersionSettings(()=>loadRoot?.(ctx)),
   shellComponent: RootComponent,
 });
 
