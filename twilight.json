@@ -5,8 +5,8 @@
         "en": "Gachify"
     },
     "description": {
-        "ar": "ثيم قاتشفاي للألعاب الرقمية مع عناصر مستقلة للبانرات والشحن السريع وباقات الألعاب.",
-        "en": "Gachify digital gaming theme with editable banners, quick top-up and game package blocks."
+        "ar": null,
+        "en": null
     },
     "repository": "https://github.com/vL3GO/gachify",
     "author_email": "valcatrazx@gmail.com",
@@ -674,55 +674,35 @@
             "maxLength": 5,
             "value": [
                 {
-                    "gachify_menu_games.game": [
-                        {
-                            "value": "genshin"
-                        }
-                    ],
+                    "gachify_menu_games.game": "genshin",
                     "gachify_menu_games.category": [],
                     "gachify_menu_games.installments": [],
                     "gachify_menu_games.products": [],
                     "gachify_menu_games.installment_products": []
                 },
                 {
-                    "gachify_menu_games.game": [
-                        {
-                            "value": "hsr"
-                        }
-                    ],
+                    "gachify_menu_games.game": "hsr",
                     "gachify_menu_games.category": [],
                     "gachify_menu_games.installments": [],
                     "gachify_menu_games.products": [],
                     "gachify_menu_games.installment_products": []
                 },
                 {
-                    "gachify_menu_games.game": [
-                        {
-                            "value": "zzz"
-                        }
-                    ],
+                    "gachify_menu_games.game": "zzz",
                     "gachify_menu_games.category": [],
                     "gachify_menu_games.installments": [],
                     "gachify_menu_games.products": [],
                     "gachify_menu_games.installment_products": []
                 },
                 {
-                    "gachify_menu_games.game": [
-                        {
-                            "value": "wuwa"
-                        }
-                    ],
+                    "gachify_menu_games.game": "wuwa",
                     "gachify_menu_games.category": [],
                     "gachify_menu_games.installments": [],
                     "gachify_menu_games.products": [],
                     "gachify_menu_games.installment_products": []
                 },
                 {
-                    "gachify_menu_games.game": [
-                        {
-                            "value": "marvel"
-                        }
-                    ],
+                    "gachify_menu_games.game": "marvel",
                     "gachify_menu_games.category": [],
                     "gachify_menu_games.installments": [],
                     "gachify_menu_games.products": [],
@@ -738,7 +718,13 @@
                     "label": "اللعبة",
                     "required": true,
                     "multichoice": false,
-                    "selected": [],
+                    "selected": [
+                        {
+                            "value": "genshin",
+                            "label": "Genshin Impact",
+                            "key": "gachify_menu_games-game-genshin"
+                        }
+                    ],
                     "options": [
                         {
                             "value": "genshin",
@@ -2716,55 +2702,35 @@
                     "maxLength": 5,
                     "value": [
                         {
-                            "games.game": [
-                                {
-                                    "value": "genshin"
-                                }
-                            ],
+                            "games.game": "genshin",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "hsr"
-                                }
-                            ],
+                            "games.game": "hsr",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "zzz"
-                                }
-                            ],
+                            "games.game": "zzz",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "wuwa"
-                                }
-                            ],
+                            "games.game": "wuwa",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "marvel"
-                                }
-                            ],
+                            "games.game": "marvel",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
@@ -2780,7 +2746,13 @@
                             "label": "اللعبة",
                             "required": true,
                             "multichoice": false,
-                            "selected": [],
+                            "selected": [
+                                {
+                                    "value": "genshin",
+                                    "label": "Genshin Impact",
+                                    "key": "games-game-genshin"
+                                }
+                            ],
                             "options": [
                                 {
                                     "value": "genshin",
@@ -2897,55 +2869,35 @@
                     "maxLength": 5,
                     "value": [
                         {
-                            "games.game": [
-                                {
-                                    "value": "genshin"
-                                }
-                            ],
+                            "games.game": "genshin",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "hsr"
-                                }
-                            ],
+                            "games.game": "hsr",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "zzz"
-                                }
-                            ],
+                            "games.game": "zzz",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "wuwa"
-                                }
-                            ],
+                            "games.game": "wuwa",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "marvel"
-                                }
-                            ],
+                            "games.game": "marvel",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
@@ -2961,7 +2913,13 @@
                             "label": "اللعبة",
                             "required": true,
                             "multichoice": false,
-                            "selected": [],
+                            "selected": [
+                                {
+                                    "value": "genshin",
+                                    "label": "Genshin Impact",
+                                    "key": "games-game-genshin"
+                                }
+                            ],
                             "options": [
                                 {
                                     "value": "genshin",
@@ -3062,55 +3020,35 @@
                     "maxLength": 5,
                     "value": [
                         {
-                            "games.game": [
-                                {
-                                    "value": "genshin"
-                                }
-                            ],
+                            "games.game": "genshin",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "hsr"
-                                }
-                            ],
+                            "games.game": "hsr",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "zzz"
-                                }
-                            ],
+                            "games.game": "zzz",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "wuwa"
-                                }
-                            ],
+                            "games.game": "wuwa",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
                             "games.installment_products": []
                         },
                         {
-                            "games.game": [
-                                {
-                                    "value": "marvel"
-                                }
-                            ],
+                            "games.game": "marvel",
                             "games.category": [],
                             "games.installments": [],
                             "games.products": [],
@@ -3126,7 +3064,13 @@
                             "label": "اللعبة",
                             "required": true,
                             "multichoice": false,
-                            "selected": [],
+                            "selected": [
+                                {
+                                    "value": "genshin",
+                                    "label": "Genshin Impact",
+                                    "key": "games-game-genshin"
+                                }
+                            ],
                             "options": [
                                 {
                                     "value": "genshin",
@@ -3336,9 +3280,5 @@
             "fields": []
         }
     ],
-    "support_url": "https://gachify.sa",
-    "description": {
-        "ar": null,
-        "en": null
-    }
+    "support_url": "https://gachify.sa"
 }
