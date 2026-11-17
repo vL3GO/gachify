@@ -10,6 +10,7 @@ import type { Product, ProductImage } from '@salla.sa/twilight-theme-engine/type
 import { ArrowRightIcon } from '../icons';
 import { useHydrated } from '../../hooks/useHydrated';
 import { useMobileViewport } from '../../hooks/useMobileViewport';
+import { productImage,detectGame } from '../../lib/gachify';
 import { ProductMetadata } from './ProductMetadata';
 
 export interface ProductGalleryProps {
@@ -117,12 +118,15 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
   // The product-details API only returns `image` (singular).
   // Fall back so the main image always renders even without the full gallery array.
-  const images: ProductImage[] =
+  const sourceImages: ProductImage[] =
     product.images && product.images.length > 0
       ? product.images
       : product.image?.url
         ? [product.image]
         : [];
+  const images = detectGame(product.name) && !sourceImages.some(image => image.url && !image.url.includes('/placeholder.'))
+    ? [{url:productImage(product),alt:product.name} as ProductImage]
+    : sourceImages;
 
   const { posterUrl, hidePoster } = useSliderPoster(images[0]);
 

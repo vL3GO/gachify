@@ -479,7 +479,7 @@ export function AddToCartForm({
       method="post"
       onClickCapture={event=>{if(verifyUid&&game&&isQuickBuyClick(event)&&!verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))){event.preventDefault();event.stopPropagation();return;}handleQuickBuyClick(event);}}
       onSubmit={event => { if(verifyUid && game && !verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))){event.preventDefault(); return;} handleSubmit(event); }}
-      onChange={event => { setAccount(accountFields(event.currentTarget, product.options)); handleChange(event); }}
+      onChange={handleChange}
     >
       <input type="hidden" name="id" value={product.id} />
 

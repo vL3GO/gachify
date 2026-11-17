@@ -1,0 +1,117 @@
+/* Game catalog and product pages use the same merchant products and purchase form. */
+#main-content .gf-game-product{width:calc(100% - 48px);max-width:none;margin:20px 24px 40px;padding:0}
+.gf-game-product .gr-product-titlebar{margin:0 0 24px;min-height:38px}
+.gf-game-product .gr-page-product-title{margin:0;font-size:29px;line-height:1.31;font-weight:800;color:#e7f7fa}
+#main-content .gf-game-product-layout{display:grid;grid-template-columns:minmax(0,42.5fr) minmax(0,57.5fr);gap:24px;align-items:start}
+#main-content .gf-game-product-layout>div:first-child{width:100%;margin:0;padding:0;position:relative;top:auto}
+#main-content .gf-game-product-info{width:100%;position:static;overflow:visible;padding:0}
+.gf-game-product .details-slider,.gf-game-product .product-gallery__poster{max-width:500px;margin-inline:auto;border:1px solid #315b65;border-radius:18px;overflow:hidden;background:#031b23}
+.gf-game-product .product-gallery__bar{display:none!important}
+.gf-game-product .gr-product-description{margin:0 0 12px;padding:14px 0 8px;border-bottom:1px solid #194955}
+.gf-game-product .product__description{margin:0;color:#a8cad3;font-size:12px;line-height:1.8}
+.gf-game-product .product__description article{padding:4px 0;line-height:1.8}
+.gf-game-product .product__description h2,.gf-game-instructions h2{font-size:18px;line-height:1.6;font-weight:800;color:#c6eaf0;margin:0 0 8px}
+.gf-game-product .product__description h3,.gf-game-instructions h3{font-size:15px;line-height:1.6;font-weight:700;color:#c6eaf0;margin:0 0 6px}
+.gf-game-product .product__description ol,.gf-game-instructions ol{list-style:decimal;padding-inline-start:18px;margin:0}
+.gf-game-instructions{color:#9fbfc9;font-size:12px;line-height:1.8}
+.gf-game-product #btn-show-more{display:block;margin:8px 0 0 auto;font-size:11px;color:#35c6c6}
+.gr-account-heading{padding:0 0 10px;margin:0;border-bottom:1px solid #194955}
+.gr-account-heading h2{font-size:18px;line-height:1.5;font-weight:800;color:#d2edf2;margin:0 0 2px}
+.gr-account-heading p{color:#8aafb9;font-size:11px;line-height:1.7;margin:0}
+#main-content :is(.gf-game-product,.gf-game-category) .product-form{margin:0;padding:12px;border:1px solid #234a55;border-radius:18px;background:linear-gradient(145deg,#072832,#00171d);display:flex;flex-direction:column;gap:12px}
+#main-content :is(.gf-game-product,.gf-game-category) .gachify-game-account-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px}
+.gachify-game-account-fields fieldset{min-width:0;margin:0;padding:0;border:0}
+.gf-account-server legend,.gf-account-uid>label:first-child{font-size:12px;font-weight:700;color:#c7e6ed}
+.gf-account-server legend span,.gf-account-uid>label>span[aria-hidden]{color:#ef728a}
+.gf-account-server>p,.gf-account-uid small{display:block;font-size:10px;line-height:1.6;color:#8babb5;margin:0 0 5px;font-weight:400}
+.gachify-game-account-fields .gr-server-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.gachify-game-account-fields .gr-server-choice{display:block;position:relative;cursor:pointer}
+.gachify-game-account-fields .gr-server-choice input{position:absolute;opacity:0;width:1px;height:1px;padding:0;inset:50% auto auto 50%}
+.gachify-game-account-fields .gr-server-choice span{display:flex;justify-content:center;align-items:center;min-height:34px;padding:6px;border:1px solid #244b57;border-radius:9px;background:#06212a;color:#c6e4ec;font-size:11px;font-weight:400}
+.gachify-game-account-fields .gr-server-choice:has(input:checked) span{border-color:#41d0ce;background:#0d3e44;box-shadow:0 0 0 1px #41d0ce55}
+.gachify-game-account-fields .gr-server-choice:has(input:focus-visible) span{outline:2px solid #74e2df;outline-offset:2px}
+.gachify-game-account-fields .gf-account-uid{display:grid;gap:6px;align-content:start;min-width:0}
+.gachify-game-account-fields .gf-account-uid label{display:block}
+.gachify-game-account-fields .gf-account-uid :is(input,select){height:40px;min-height:40px;padding:8px 10px;background:#00171d;border:1px solid #2a505c;border-radius:10px;font-size:11px;font-weight:400}
+.gachify-game-account-fields .gf-account-saved select{height:42px}
+.gachify-game-account-fields :is(.gq-save,.gf-saved-account-manager,.gf-saved-account-message){grid-column:1/-1}
+.gachify-game-account-fields .gf-saved-account-message:empty{display:none}
+#main-content :is(.gf-game-product,.gf-game-category) .gachify-account-verification{margin:0}
+#main-content :is(.gf-game-product,.gf-game-category) .gq-check{min-height:40px;margin:0;padding:10px;background:linear-gradient(#125c65,#0c424d);border-color:#2d6570;border-radius:10px;font-size:12px}
+#main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar{position:static;inset:auto;padding:12px 0 0;margin:0;background:none;border:0;box-shadow:none}
+#main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__quantity{margin:0 0 6px;background:none}
+#main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__btn{margin:0}
+
+#main-content .gf-game-category{margin:24px 40px 40px;min-width:0}
+#main-content .gf-game-category .gf-category-intro{margin:0 0 28px}
+#main-content .gf-game-category .gr-category-hero{height:150px;min-height:150px;padding:20px 238px 20px 30px;border:1px solid var(--gf-category-border,#e7be69);border-radius:18px;background:#031b25;display:flex;justify-content:center;text-align:right}
+#main-content .gf-game-category .gr-category-art{opacity:1;object-fit:cover}
+#main-content .gf-game-category .gr-category-wordmark{position:absolute;inset:50% 22px auto auto;transform:translateY(-50%);width:190px;height:96px;object-fit:contain;z-index:1}
+#main-content .gf-game-category .gr-category-hero h1{font-size:28px;line-height:1.4;font-weight:800;margin:0 0 6px}
+#main-content .gf-game-category .gr-category-hero p{max-width:380px;font-size:13px;line-height:1.7;color:#c5dbe3;margin:0}
+#main-content .gf-game-category .gf-category-intro>.gr-worlds{display:flex;gap:8px;margin:12px 0 0!important;height:80px;overflow-x:auto;scrollbar-width:none}
+#main-content .gf-game-category .gf-category-intro>.gr-worlds .gr-world{flex:0 0 calc((100% - 24px)/4);height:80px;min-height:80px}
+#main-content .gf-game-category .gc-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.gf-game-category .gc-catalog,.gf-game-category .gc-sidebar{min-width:0}
+.gf-game-category .gc-package-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gf-game-category .gc-catalog .gq-pack{height:140px;min-height:140px;padding:12px 8px;border-radius:12px;border:1px solid #21444e;background:linear-gradient(145deg,#0b2930,#041a20)}
+.gf-game-category .gc-catalog .gq-pack[aria-pressed=true]{border-color:#4acfc9;box-shadow:inset 0 0 0 1px #4acfc9aa,0 0 14px #42d2c622}
+.gf-game-category .gc-catalog .gq-pack-art{height:62px;margin:0 0 6px}
+.gf-game-category .gc-catalog .gq-pack-image{height:60px;width:90px;object-fit:contain}
+.gf-game-category .gc-catalog .gq-pack-title{font-size:11px;line-height:1.5;min-height:28px;margin:0;max-width:100%;color:#cde6ec}
+.gf-game-category .gc-catalog .gq-pack-prices{margin:4px 0 0;display:flex;justify-content:center;gap:4px;align-items:center;direction:ltr}
+.gf-game-category .gc-catalog .gq-price-after{font-size:14px;color:#ff587c;line-height:1.3}
+.gf-game-category .gc-catalog .gq-price-before{font-size:10px;color:#74939d}
+.gf-game-category .gc-catalog .gq-selected-tick{position:absolute;top:5px;right:5px;color:#4ad0ca;font-size:10px}
+#main-content .gf-game-category .gc-sidebar .product-form{padding:20px}
+.gf-game-category .gc-sidebar .gr-account-heading{border:0;padding:0;margin-bottom:6px}
+#main-content .gf-game-category .gachify-game-account-fields{grid-template-columns:1fr}
+.gf-game-category .gc-product-link{display:block;color:#72c9cc;font-size:12px;text-align:center;margin:12px 0}
+.gf-game-category .gc-description{grid-column:1/-1;padding:24px;border:1px solid #234a55;border-radius:18px;background:#05232b}
+.gf-game-category .gc-description .product__description{font-size:13px;line-height:1.9;color:#b7d4dc}
+@media(max-width:900px){
+ #main-content .gf-game-category{margin:44px 24px 28px}
+ #main-content .gf-game-category .gr-category-hero{height:132px;min-height:132px;padding:16px 126px 16px 16px}
+ #main-content .gf-game-category .gr-category-wordmark{right:14px;width:98px;height:75px}
+ #main-content .gf-game-category .gr-category-hero h1{font-size:21px}
+ #main-content .gf-game-category .gr-category-hero p{font-size:10px}
+ #main-content .gf-game-category .gf-category-intro>.gr-worlds{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;margin-top:14px!important;gap:8px;overflow:visible}
+ #main-content .gf-game-category .gf-category-intro>.gr-worlds .gr-world{width:100%;height:74px;min-height:74px;padding:10px}
+ #main-content .gf-game-category .gc-layout{grid-template-columns:1fr;gap:20px}
+ .gf-game-category .gc-package-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .gf-game-category .gc-catalog .gq-pack{height:145px;min-height:145px;padding:10px 7px}
+ .gf-game-category .gc-description{grid-column:auto;padding:16px}
+ #main-content .gf-game-product{width:calc(100% - 24px);margin:16px 12px 28px}
+ .gf-game-product .gr-page-product-title{font-size:17px;line-height:1.5}
+ .gf-game-product .gr-product-titlebar{margin-bottom:16px}
+ #main-content .gf-game-product-layout{display:flex;flex-direction:column;gap:20px}
+ #main-content .gf-game-product-layout>div:first-child{max-width:100%;width:100%;padding-inline:14px;position:relative;top:auto}
+ #main-content .gf-game-product-info{width:100%;padding:0}
+ #main-content .gf-game-product .gachify-game-account-fields{grid-template-columns:1fr}
+}
+/* The imported storefront skin also targets these legacy class names. */
+#main-content .gf-game-product-layout{padding-top:0!important}
+#main-content .gf-game-product-layout>div:first-child{width:100%!important}
+#main-content .gf-game-product .gr-product-titlebar{margin-top:0!important}
+#main-content .gf-game-category .gr-category-hero{margin:0!important;height:150px!important;min-height:150px!important;padding:20px 238px 20px 30px!important}
+#main-content .gf-game-category .gf-category-intro>.gr-worlds{width:100%!important;padding:0!important;margin-inline:0!important}
+.gf-category-tamara-ribbon{position:absolute;left:0;top:0;width:68px;height:22px;padding:5px 9px;border-radius:0 0 10px 0;background:linear-gradient(110deg,#b7b3ff,#ffd1b7);z-index:2}
+.gf-category-tamara-ribbon img{width:100%;height:100%;object-fit:contain}
+@media(max-width:900px){#main-content .gf-game-category .gr-category-hero{height:132px!important;min-height:132px!important;padding:16px 126px 16px 16px!important}}
+#main-content .gf-game-product{padding:0!important}
+#main-content .gf-game-category #gr-category-hero{width:100%!important;max-width:none!important;margin:0!important;height:150px!important;min-height:150px!important;padding:20px 238px 20px 30px!important}
+#main-content .gf-game-product .details-slider{max-width:500px!important;margin-inline:auto!important}
+#main-content .gf-game-product .details-slider :is(.swiper-slide,.magnify-wrapper,.swiper-slide>div){background:transparent!important}
+#main-content .gf-game-category .gf-category-tamara-ribbon{position:absolute!important;inset:0 auto auto 0!important;width:68px!important;height:22px!important;padding:5px 9px!important;display:block!important;transform:none!important}
+#main-content .gf-game-category .gf-category-tamara-ribbon img{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:900px){
+ #main-content .gf-game-category #gr-category-hero{height:132px!important;min-height:132px!important;padding:16px 126px 16px 16px!important}
+ #main-content .gf-game-product .gr-page-product-title{font-size:17px!important;line-height:1.5!important}
+}
+#main-content .gf-game-category #gr-category-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+#main-content .gf-game-category #gr-category-hero .gr-category-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:1!important;transform:none!important}
+#main-content .gf-game-category #gr-category-hero .gr-category-wordmark{position:absolute!important;inset:50% 22px auto auto!important;transform:translateY(-50%)!important;width:190px!important;height:96px!important}
+#main-content .gf-game-category #gr-category-hero :is(h1,p){width:100%!important;max-width:380px!important;align-self:auto!important}
+@media(max-width:900px){#main-content .gf-game-category #gr-category-hero .gr-category-wordmark{right:14px!important;width:98px!important;height:75px!important}#main-content .gf-game-category #gr-category-hero h1{font-size:21px!important}#main-content .gf-game-category #gr-category-hero p{font-size:10px!important}}
+#main-content .gf-game-category #gr-category-hero .gr-category-art{filter:brightness(.65)}
+@media(max-width:900px){#main-content .gf-game-category .gf-category-intro{margin-bottom:4px}#main-content .gf-game-category #gr-category-hero p{font-size:12px!important;line-height:1.7!important}}

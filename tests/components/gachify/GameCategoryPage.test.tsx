@@ -1,0 +1,35 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor,act} from '@testing-library/react';
+import {GameCategoryPage} from '../../../app/components/gachify/GameCategoryPage';
+import {GAMES} from '../../../app/lib/gachify';
+import type {Product} from '@salla.sa/twilight-theme-engine/types';
+const api=vi.hoisted(()=>({find:vi.fn()}));
+vi.mock('@salla.sa/twilight-theme-engine/api/product',()=>({product:api}));
+vi.mock('@salla.sa/twilight-theme-engine/hooks',()=>({HookSlot:()=>null}));
+vi.mock('@salla.sa/twilight-theme-engine/hooks/useProduct',()=>({useProduct:(product:Product)=>({product})}));
+vi.mock('@salla.sa/twilight-theme-engine/common',()=>({Link:({children,...props}:any)=><a {...props}>{children}</a>}));
+vi.mock('@salla.sa/twilight-components-react',()=>({ItemsList:({items,children}:any)=><div>{children(items)}</div>}));
+vi.mock('../../../app/components/common',()=>({BlockHookSlot:()=>null}));
+vi.mock('../../../app/components/gachify/CategoryIntro',()=>({CategoryIntro:()=> <h1>Genshin Impact</h1>}));
+vi.mock('../../../app/components/gachify/PackageCard',()=>({PackageCard:({product,onSelect}:any)=><button onClick={onSelect}>{product.name}</button>}));
+vi.mock('../../../app/components/product/ProductDetails',()=>({ProductDescription:()=>null}));
+vi.mock('../../../app/components/product/AddToCartForm',()=>({AddToCartForm:({product}:any)=><form aria-label="شراء الباقة"><input name="id" value={product.id} readOnly/></form>}));
+afterEach(()=>{cleanup();api.find.mockReset();});
+const products=[{id:1,name:'330 Genshin Impact'},{id:2,name:'60 Genshin Impact'}] as Product[];
+const props={game:GAMES[0],categoryId:78,products,next:null,loader:vi.fn()};
+it('starts with the 60 pack and loads its real purchase options',async()=>{
+  api.find.mockResolvedValue(products[1]);render(<GameCategoryPage {...props}/>);
+  await waitFor(()=>expect(screen.getByRole('form',{name:'شراء الباقة'})).toBeTruthy());
+  expect(api.find).toHaveBeenCalledWith('2');
+  expect(screen.getByRole('form').querySelector('input')?.value).toBe('2');
+});
+it('removes the old form while changing packs and ignores a late previous response',async()=>{
+  let finishOld!:(value:Product)=>void;
+  api.find.mockImplementation((id:string)=>id==='2'?new Promise<Product>(resolve=>{finishOld=resolve;}):Promise.resolve(products[0]));
+  render(<GameCategoryPage {...props}/>);
+  fireEvent.click(screen.getByRole('button',{name:'330 Genshin Impact'}));
+  expect(screen.queryByRole('form')).toBeNull();
+  await waitFor(()=>expect(screen.getByRole('form').querySelector('input')?.value).toBe('1'));
+  await act(async()=>finishOld(products[1]));
+  expect(screen.getByRole('form').querySelector('input')?.value).toBe('1');
+});

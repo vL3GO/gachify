@@ -11,6 +11,8 @@ import { PageBlocks } from '@salla.sa/twilight-theme-engine/home';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import type { ProductPageProps } from '@salla.sa/twilight-theme-engine/routes/product';
 import { ProductGallery } from './ProductGallery';
+import { detectGame } from '../../lib/gachify';
+import { GameProductIntro } from '../gachify/GameProductIntro';
 import { ProductDetails } from './ProductDetails';
 import { AddToCartForm } from './AddToCartForm';
 import { BlockHookSlot } from '../common';
@@ -70,6 +72,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
   const { t } = useTranslation();
   const { product } = useProduct(initialProduct);
   const { commentsKey } = useComments();
+  const game = detectGame(product.name);
   const blockScope = useMemo(() => ({ product_id: product.id }), [product.id]);
 
   // The Twig storefront bootstraps `salla.config` with `user.can_comment`; the
@@ -112,27 +115,28 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
         scope={blockScope}
       />
 
-      <div className="container">
-        {theme?.settings?.product_show_breadcrumbs !== false && <Breadcrumb page={page} />}
+      <div className={`container ${game?'gf-game-product':''}`}>
+        {!game && theme?.settings?.product_show_breadcrumbs !== false && <Breadcrumb page={page} />}
 
         <HookSlot name="product:start" />
 
-        <div className="flex flex-col items-start md:flex-row" id={`product-${product.id}`}>
+        {game && <div className="gr-product-titlebar"><h1 className="gr-page-product-title">{initialProduct.name}</h1></div>}
+        <div className={`flex flex-col items-start md:flex-row ${game?'gf-game-product-layout':''}`} id={`product-${product.id}`}>
           <ProductGallery product={product} />
 
-          <div className="main-content md:sticky md:overflow-hidden md:top-24 w-full md:w-2/4 md:pb-16">
+          <div className={`main-content md:sticky md:overflow-hidden md:top-24 w-full md:w-2/4 md:pb-16 ${game?'gf-game-product-info':''}`}>
             <HookSlot name="product:details.start" />
             {/* Loader product: like Twig, the header price stays the unit price; only the SKU and barcode are live */}
-            <ProductDetails
+            {game ? <><HookSlot name="product:single.description.start" context={{product}}/><HookSlot name="product:single.description" context={{product}}/></> : <ProductDetails
               product={initialProduct}
               sku={product.sku}
               barcode={product.barcode}
               showTags={theme.settings.show_tags}
-            />
+            />}
             <HookSlot name="product:details.end" />
 
             <HookSlot name="product:single.form.start" />
-            <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart} />
+            <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart} formStartSlot={game?<GameProductIntro product={initialProduct}/>:undefined}/>
             <HookSlot name="product:single.form.end" />
             {/* Twig renders this hook and its merchant blocks after the form */}
             <HookSlot name="product:single.description.end" context={{ product }} />

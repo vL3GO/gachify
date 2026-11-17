@@ -3,13 +3,15 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { gameBindings, type GameBinding } from '../../lib/gachifyBlocks';
 import { ASSETS } from '../../lib/gachify';
 import { useGameTabsAutoscroll } from '../../hooks/useGameTabsAutoscroll';
+import tamaraLogo from '../../assets/tamara.svg';
 
-export function GameLinks({bindings,menu=false}:{bindings?:GameBinding[];menu?:boolean}) {
+export function GameLinks({bindings,menu=false,categoryNavigation=false}:{bindings?:GameBinding[];menu?:boolean;categoryNavigation?:boolean}) {
   const { theme } = useTwilight();
   const configured=bindings??gameBindings(undefined,theme?.settings);
   const {ref:tabs,dragging}=useGameTabsAutoscroll<HTMLElement>();
-  return <nav ref={tabs} className={`${menu?'gf-menu-links':'gr-worlds'} ${dragging?'gr-tabs-dragging':''}`} aria-label="اختر لعبتك">{configured.map(({game,category}) => <Link key={game.key} href={`/-/c${category}`} className="gr-world" data-game={game.key}>
+  const links=categoryNavigation?[...configured.map(item=>({...item,tamara:false})),...configured.map(item=>({...item,category:item.installments,tamara:true}))]:configured.map(item=>({...item,tamara:false}));
+  return <nav ref={tabs} className={`${menu?'gf-menu-links':'gr-worlds'} ${dragging?'gr-tabs-dragging':''}`} aria-label="اختر لعبتك">{links.map(({game,category,tamara}) => <Link key={`${game.key}-${tamara}`} href={`/-/c${category}`} className={`gr-world ${tamara?'gf-tamara-category':''}`} data-game={game.key}>
     <img className="gr-world-art" src={`${ASSETS}/${game.key === 'marvel' ? 'topup/marvel/tab-banner.webp' : `revamp/${game.key}-category.webp`}`} alt="" loading="lazy" />
-    <span className="gr-world-copy"><strong>{game.ar}</strong><bdi>{game.name}</bdi></span><span className="gr-world-arrow">‹</span>
+    {tamara&&<span className="gf-category-tamara-ribbon"><img src={tamaraLogo} alt="تمارا"/></span>}<span className="gr-world-copy"><strong>{game.ar}</strong><bdi>{game.name}</bdi></span><span className="gr-world-arrow">‹</span>
   </Link>)}</nav>;
 }

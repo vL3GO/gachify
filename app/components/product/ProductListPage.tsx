@@ -1,4 +1,6 @@
 import { CategoryIntro } from '../gachify/CategoryIntro';
+import { GameCategoryPage } from '../gachify/GameCategoryPage';
+import { GAMES,categoryId } from '../../lib/gachify';
 import { useState, useRef, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { useStore } from '@salla.sa/twilight-theme-engine/hooks/useStore';
@@ -532,6 +534,9 @@ export function ProductListPage({
     view === 'list' ? 's-products-list-horizontal-cards' : 's-products-list-vertical-cards';
   // Offers (and other filter-less lists) get the full row: 5 columns on desktop.
   const wideGridClass = !query.filters && view === 'grid' ? ' s-products-list-cols-5' : '';
+
+  const game=source.type==='categories'?GAMES.find(item=>[categoryId(item,theme?.settings),categoryId(item,theme?.settings,true)].includes(Number(source.value))):undefined;
+  if(game)return <GameCategoryPage key={String(source.value)} game={game} categoryId={Number(source.value)} products={shownProducts} next={shownNext??null} loader={loader}/>;
 
   return (
     <div
