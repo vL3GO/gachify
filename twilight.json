@@ -638,26 +638,18 @@
         {
             "id": "gachify_category_intro",
             "label": "إظهار بانر اللعبة في صفحة التصنيف",
-            "type": "items",
-            "format": "dropdown-list",
+            "type": "boolean",
+            "format": "switch",
             "required": false,
-            "source": "categories",
-            "multichoice": false,
-            "searchable": true,
-            "selected": [],
-            "options": []
+            "value": true
         },
         {
             "id": "gachify_category_links",
             "label": "إظهار روابط الألعاب في صفحة التصنيف",
-            "type": "items",
-            "format": "dropdown-list",
+            "type": "boolean",
+            "format": "switch",
             "required": false,
-            "source": "categories",
-            "multichoice": false,
-            "searchable": true,
-            "selected": [],
-            "options": []
+            "value": true
         },
         {
             "id": "gachify_logo",
