@@ -7,7 +7,7 @@ import { ThemeLayout } from '../../../app/components/layout/ThemeLayout';
 import manifest from '../../../twilight.json';
 
 vi.mock('@salla.sa/twilight-components-react/search', () => ({
-  SallaSearch: () => <salla-search />,
+  SallaSearchCore: () => <salla-search />,
 }));
 
 vi.mock('@tanstack/react-router', () => ({

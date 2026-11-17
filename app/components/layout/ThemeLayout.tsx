@@ -1,5 +1,5 @@
 import { GachifyHeader } from '../gachify/Header';
-import { SallaSearch } from '@salla.sa/twilight-components-react/search';
+import { SallaSearchCore as SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { BackToTop } from '../gachify/BackToTop';
 import { useDocumentClass } from '@salla.sa/twilight-theme-engine/hooks/useDocumentClass';
 import { lazy, Suspense, useEffect } from 'react';
@@ -163,6 +163,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       </div>
 
       <GlobalModals />
+      {/* The modal must receive app search events before the footer enters the viewport. */}
       <SallaSearch suppressHydrationWarning />
       {theme?.settings?.gachify_back_top!==false&&<BackToTop />}
     </>
