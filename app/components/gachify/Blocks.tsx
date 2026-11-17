@@ -15,7 +15,7 @@ export function HeroBlock({data}:Props){return <Hero title={text(data.title)} su
 export function QuickTopupBlock({data}:Props){const {theme}=useTwilight();return <div className="gr-quick"><QuickTopup key={JSON.stringify(data.games)} title={text(data.title,'الشحن السريع')} bindings={gameBindings(data.games,theme?.settings)}/></div>;}
 export function PackagesBlock({data}:Props){const {theme}=useTwilight();return <GamePackages key={JSON.stringify(data.games)} title={text(data.title)} installments={data.installments===true} bindings={gameBindings(data.games,theme?.settings)}/>;}
 export function GameLinksBlock({data}:Props){const {theme}=useTwilight();return <GameLinks bindings={gameBindings(data.games,theme?.settings)}/>;}
-export function SeparatorBlock(){return <div className="gr-installments-heading" aria-hidden="true">✦</div>;}
+export function SeparatorBlock(){return <div className="gr-section-divider" aria-hidden="true"><span>✦</span></div>;}
 export function ImageBannerBlock({data}:Props){const image=text(data.image);if(!image)return null;const body=<img src={image} alt={text(data.alt)} loading="lazy"/>;return <div className="gf-installment-banner">{text(data.url)?<Link href={text(data.url)}>{body}</Link>:body}</div>;}
 export function HelpBlock({data}:Props){const rows=Array.isArray(data.questions)?data.questions:[];return <section id="gr-help" className="gr-help"><span className="gr-eyebrow">{text(data.eyebrow)}</span><h2>{text(data.title)}</h2>{rows.map((row:Data,i:number)=><details key={i}><summary>{text(row.question??row['questions.question'])}</summary><p>{text(row.answer??row['questions.answer'])}</p></details>)}</section>;}
 export function RecentOrderBlock(){return <RecentOrder/>;}

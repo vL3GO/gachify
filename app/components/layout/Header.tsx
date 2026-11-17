@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
-import { SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { SallaSocial } from '@salla.sa/twilight-components-react/social';
 import { SallaUserMenu } from '@salla.sa/twilight-components-react/user-menu';
 import { SallaCartSummary } from '@salla.sa/twilight-components-react/cart-summary';
@@ -290,8 +289,6 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       {showIntro && <HeaderIntro isHomePage={isHomePage} />}
 
       <HeaderNav open={navOpen} onClose={() => setNavOpen(false)} />
-
-      <SallaSearch suppressHydrationWarning />
 
       <HookSlot name="header:end" />
     </header>

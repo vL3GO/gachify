@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks/HookSlot';
 import { page as pageApi } from '@salla.sa/twilight-theme-engine/api/page';
 import { PageSingle as EnginePageSingle } from '@salla.sa/twilight-theme-engine/routes/page';
 import { withHead } from '@salla.sa/twilight-theme-engine/tanstack';
@@ -27,5 +28,5 @@ export const Route = createFileRoute('/{-$locale}/$slug/page-{$id}')({
 
 function PageSingleComponent() {
   const data = Route.useLoaderData();
-  return <PageSingle {...data} />;
+  return <><HookSlot name="page:start" context={{page:data.page}}/><PageSingle {...data} /><HookSlot name="page:end" context={{page:data.page}}/></>;
 }

@@ -4,6 +4,10 @@
         "ar": "قاتشفاي",
         "en": "Gachify"
     },
+    "description": {
+        "ar": "ثيم قاتشفاي للألعاب الرقمية مع عناصر مستقلة للبانرات والشحن السريع وباقات الألعاب.",
+        "en": "Gachify digital gaming theme with editable banners, quick top-up and game package blocks."
+    },
     "repository": "https://github.com/vL3GO/gachify",
     "author_email": "valcatrazx@gmail.com",
     "features": [
@@ -729,6 +733,7 @@
                 {
                     "id": "gachify_menu_games.game",
                     "type": "items",
+                    "source": "Manual",
                     "format": "dropdown-list",
                     "label": "اللعبة",
                     "required": true,
@@ -737,23 +742,28 @@
                     "options": [
                         {
                             "value": "genshin",
-                            "label": "Genshin Impact"
+                            "label": "Genshin Impact",
+                            "key": "gachify_menu_games-game-genshin"
                         },
                         {
                             "value": "hsr",
-                            "label": "Honkai: Star Rail"
+                            "label": "Honkai: Star Rail",
+                            "key": "gachify_menu_games-game-hsr"
                         },
                         {
                             "value": "zzz",
-                            "label": "Zenless Zone Zero"
+                            "label": "Zenless Zone Zero",
+                            "key": "gachify_menu_games-game-zzz"
                         },
                         {
                             "value": "wuwa",
-                            "label": "Wuthering Waves"
+                            "label": "Wuthering Waves",
+                            "key": "gachify_menu_games-game-wuwa"
                         },
                         {
                             "value": "marvel",
-                            "label": "Marvel Rivals"
+                            "label": "Marvel Rivals",
+                            "key": "gachify_menu_games-game-marvel"
                         }
                     ]
                 },
@@ -2765,6 +2775,7 @@
                         {
                             "id": "games.game",
                             "type": "items",
+                            "source": "Manual",
                             "format": "dropdown-list",
                             "label": "اللعبة",
                             "required": true,
@@ -2773,23 +2784,28 @@
                             "options": [
                                 {
                                     "value": "genshin",
-                                    "label": "Genshin Impact"
+                                    "label": "Genshin Impact",
+                                    "key": "games-game-genshin"
                                 },
                                 {
                                     "value": "hsr",
-                                    "label": "Honkai: Star Rail"
+                                    "label": "Honkai: Star Rail",
+                                    "key": "games-game-hsr"
                                 },
                                 {
                                     "value": "zzz",
-                                    "label": "Zenless Zone Zero"
+                                    "label": "Zenless Zone Zero",
+                                    "key": "games-game-zzz"
                                 },
                                 {
                                     "value": "wuwa",
-                                    "label": "Wuthering Waves"
+                                    "label": "Wuthering Waves",
+                                    "key": "games-game-wuwa"
                                 },
                                 {
                                     "value": "marvel",
-                                    "label": "Marvel Rivals"
+                                    "label": "Marvel Rivals",
+                                    "key": "games-game-marvel"
                                 }
                             ]
                         },
@@ -2940,6 +2956,7 @@
                         {
                             "id": "games.game",
                             "type": "items",
+                            "source": "Manual",
                             "format": "dropdown-list",
                             "label": "اللعبة",
                             "required": true,
@@ -2948,23 +2965,28 @@
                             "options": [
                                 {
                                     "value": "genshin",
-                                    "label": "Genshin Impact"
+                                    "label": "Genshin Impact",
+                                    "key": "games-game-genshin"
                                 },
                                 {
                                     "value": "hsr",
-                                    "label": "Honkai: Star Rail"
+                                    "label": "Honkai: Star Rail",
+                                    "key": "games-game-hsr"
                                 },
                                 {
                                     "value": "zzz",
-                                    "label": "Zenless Zone Zero"
+                                    "label": "Zenless Zone Zero",
+                                    "key": "games-game-zzz"
                                 },
                                 {
                                     "value": "wuwa",
-                                    "label": "Wuthering Waves"
+                                    "label": "Wuthering Waves",
+                                    "key": "games-game-wuwa"
                                 },
                                 {
                                     "value": "marvel",
-                                    "label": "Marvel Rivals"
+                                    "label": "Marvel Rivals",
+                                    "key": "games-game-marvel"
                                 }
                             ]
                         },
@@ -3099,6 +3121,7 @@
                         {
                             "id": "games.game",
                             "type": "items",
+                            "source": "Manual",
                             "format": "dropdown-list",
                             "label": "اللعبة",
                             "required": true,
@@ -3107,23 +3130,28 @@
                             "options": [
                                 {
                                     "value": "genshin",
-                                    "label": "Genshin Impact"
+                                    "label": "Genshin Impact",
+                                    "key": "games-game-genshin"
                                 },
                                 {
                                     "value": "hsr",
-                                    "label": "Honkai: Star Rail"
+                                    "label": "Honkai: Star Rail",
+                                    "key": "games-game-hsr"
                                 },
                                 {
                                     "value": "zzz",
-                                    "label": "Zenless Zone Zero"
+                                    "label": "Zenless Zone Zero",
+                                    "key": "games-game-zzz"
                                 },
                                 {
                                     "value": "wuwa",
-                                    "label": "Wuthering Waves"
+                                    "label": "Wuthering Waves",
+                                    "key": "games-game-wuwa"
                                 },
                                 {
                                     "value": "marvel",
-                                    "label": "Marvel Rivals"
+                                    "label": "Marvel Rivals",
+                                    "key": "games-game-marvel"
                                 }
                             ]
                         },
@@ -3266,6 +3294,14 @@
                         {
                             "questions.question": "كيف أتأكد من حسابي؟",
                             "questions.answer": "طابق رقم اللاعب UID والسيرفر مع بيانات حسابك داخل اللعبة قبل الدفع."
+                        },
+                        {
+                            "questions.question": "هل كل الباقات تدعم UID؟",
+                            "questions.answer": "طريقة الشحن تختلف بحسب المنتج. استخدم الحقول والتعليمات الموجودة في صفحة الباقة التي اخترتها."
+                        },
+                        {
+                            "questions.question": "هل بونص أول شحن مضمون؟",
+                            "questions.answer": "بونص اللعبة يعتمد على أهلية حسابك وشروط اللعبة. راجع وصف الباقة قبل الطلب."
                         }
                     ],
                     "fields": [

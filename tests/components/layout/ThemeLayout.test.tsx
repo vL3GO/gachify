@@ -6,6 +6,10 @@ import { renderToString } from 'react-dom/server';
 import { ThemeLayout } from '../../../app/components/layout/ThemeLayout';
 import manifest from '../../../twilight.json';
 
+vi.mock('@salla.sa/twilight-components-react/search', () => ({
+  SallaSearch: () => <salla-search />,
+}));
+
 vi.mock('@tanstack/react-router', () => ({
   useRouterState: ({ select }: { select: (s: unknown) => unknown }) =>
     select({ location: { pathname: '/ar' } }),
@@ -62,6 +66,13 @@ afterEach(() => {
 });
 
 describe("ThemeLayout's component translations", () => {
+  it('keeps one search modal mounted when the merchant hides the header', () => {
+    theme.settings = { gachify_show_header: false };
+    const { container } = render(<ThemeLayout>page</ThemeLayout>);
+    expect(container.querySelectorAll('salla-search')).toHaveLength(1);
+    expect(container.querySelector('header')).toBeNull();
+    theme.settings = {};
+  });
   it("adds the order options total from the locale files once the store's pack loads without it", () => {
     const { lang, packLoaded } = installLang({});
     render(<ThemeLayout>page</ThemeLayout>);

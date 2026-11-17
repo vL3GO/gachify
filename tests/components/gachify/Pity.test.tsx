@@ -2,6 +2,17 @@ import { afterEach,expect,it,vi } from 'vitest';
 import { cleanup,fireEvent,render,screen,waitFor } from '@testing-library/react';
 import { GachifyPity } from '../../../app/components/gachify/Pity';
 
+vi.mock('@salla.sa/twilight-theme-engine/hooks/HookSlot',()=>({
+  HookSlot:({name,context}:{name:string;context:{page:{slug:string}}})=><span data-slot={name} data-page={context.page.slug}/> ,
+}));
+
+it('exposes app injection slots around both wish-history entry points',()=>{
+  const {container}=render(<GachifyPity/>);
+  expect(container.firstElementChild?.getAttribute('data-slot')).toBe('page:start');
+  expect(container.lastElementChild?.getAttribute('data-slot')).toBe('page:end');
+  expect(container.firstElementChild?.getAttribute('data-page')).toBe('pity');
+});
+
 const key='gachify:wishes:v1';
 const record={id:'1001',name:'أداة تجربة',time:'2026-11-01 12:00:00',rank:3,banner:'301'};
 const data={game:'genshin',uid:'123456789',list:[record]};
