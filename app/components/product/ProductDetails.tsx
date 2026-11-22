@@ -244,7 +244,7 @@ function lazyIframes(html: string): string {
   );
 }
 
-export function ProductDescription({ product }: { product: Product }) {
+export function ProductDescription({ product, gameLayout=false }: { product: Product; gameLayout?:boolean }) {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
   const articleRef = useRef<HTMLElement>(null);
@@ -275,7 +275,7 @@ export function ProductDescription({ product }: { product: Product }) {
           className="article article--main relative leading-8 overflow-hidden transition-[max-height] duration-300 py-4 focus:outline-none"
           id="more-content"
           tabIndex={-1}
-          style={{ maxHeight: isExpanded ? 'none' : '5.25rem' }}
+          style={{ maxHeight: isExpanded ? 'none' : gameLayout?'157px':'5.25rem' }}
           onClick={playVideo}
           dangerouslySetInnerHTML={{ __html: description }}
         />
@@ -286,14 +286,14 @@ export function ProductDescription({ product }: { product: Product }) {
           id="btn-show-more"
           aria-expanded={isExpanded}
           aria-controls="more-content"
-          inert={isExpanded}
-          className={`link--primary inline-block mt-2 cursor-pointer bg-transparent border-0 p-0 ${isExpanded ? 'is-expanded' : ''}`}
+          inert={isExpanded&&!gameLayout}
+          className={`link--primary inline-block mt-2 cursor-pointer bg-transparent border-0 p-0 ${isExpanded&&!gameLayout ? 'is-expanded' : ''}`}
           onClick={() => {
-            setIsExpanded(true);
+            setIsExpanded(gameLayout?!isExpanded:true);
             articleRef.current?.focus({ preventScroll: true });
           }}
         >
-          {t('pages.products.read_more')}
+          {gameLayout?(isExpanded?'إخفاء التفاصيل':'اضغط هنا لقراءة المزيد'):t('pages.products.read_more')}
         </button>
       </div>
     );

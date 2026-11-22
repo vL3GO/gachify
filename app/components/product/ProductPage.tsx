@@ -13,6 +13,7 @@ import type { ProductPageProps } from '@salla.sa/twilight-theme-engine/routes/pr
 import { ProductGallery } from './ProductGallery';
 import { detectGame } from '../../lib/gachify';
 import { GameProductIntro } from '../gachify/GameProductIntro';
+import { GameProductTitle } from '../gachify/GameProductTitle';
 import { ProductDetails } from './ProductDetails';
 import { AddToCartForm } from './AddToCartForm';
 import { BlockHookSlot } from '../common';
@@ -120,7 +121,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
 
         <HookSlot name="product:start" />
 
-        {game && <div className="gr-product-titlebar"><h1 className="gr-page-product-title">{initialProduct.name}</h1></div>}
+        {game && <GameProductTitle title={initialProduct.name}/>}
         <div className={`flex flex-col items-start md:flex-row ${game?'gf-game-product-layout':''}`} id={`product-${product.id}`}>
           <ProductGallery product={product} />
 
@@ -136,7 +137,7 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
             <HookSlot name="product:details.end" />
 
             <HookSlot name="product:single.form.start" />
-            <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart} formStartSlot={game?<GameProductIntro product={initialProduct}/>:undefined}/>
+            <AddToCartForm product={product} accountLayout={game?'product':undefined} stickyAddToCart={theme.settings.sticky_add_to_cart} formStartSlot={game?<GameProductIntro product={initialProduct}/>:undefined}/>
             <HookSlot name="product:single.form.end" />
             {/* Twig renders this hook and its merchant blocks after the form */}
             <HookSlot name="product:single.description.end" context={{ product }} />

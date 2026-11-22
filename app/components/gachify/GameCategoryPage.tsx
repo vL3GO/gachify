@@ -4,7 +4,6 @@ import {useProduct} from '@salla.sa/twilight-theme-engine/hooks/useProduct';
 import {product as productApi} from '@salla.sa/twilight-theme-engine/api/product';
 import {ItemsList,type ItemsLoaderFn} from '@salla.sa/twilight-components-react';
 import type {Product} from '@salla.sa/twilight-theme-engine/types';
-import {Link} from '@salla.sa/twilight-theme-engine/common';
 import {type Game} from '../../lib/gachify';
 import {CategoryIntro} from './CategoryIntro';
 import {PackageCard} from './PackageCard';
@@ -14,7 +13,7 @@ import {BlockHookSlot} from '../common';
 
 function CategoryAccount({product:initialProduct}:{product:Product}) {
   const {product}=useProduct(initialProduct);
-  return <AddToCartForm product={product} stickyAddToCart={false} formStartSlot={<header className="gr-account-heading"><h2>بيانات حساب اللعبة</h2></header>}/>;
+  return <AddToCartForm product={product} accountLayout="category" stickyAddToCart={false} formStartSlot={<header className="gr-account-heading"><h2>بيانات حساب اللعبة</h2></header>}/>;
 }
 
 export function GameCategoryPage({game,categoryId,products,next,loader}:{game:Game;categoryId:number;products:Product[];next:string|null;loader:ItemsLoaderFn<Product>}) {
@@ -39,7 +38,7 @@ export function GameCategoryPage({game,categoryId,products,next,loader}:{game:Ga
         <HookSlot name="product:list.items.end"/>
       </div>
       <aside className="gc-sidebar" aria-label="بيانات حساب اللعبة" aria-busy={selected!=null&&!detail&&!error}>
-        {detail?<><HookSlot name="product:single.form.start" context={{product:detail}}/><CategoryAccount key={detail.id} product={detail}/><HookSlot name="product:single.form.end" context={{product:detail}}/><Link className="gc-product-link" href={`/-/p${detail.id}`}>عرض تفاصيل المنتج ←</Link></>:error?<div role="status"><p>تعذر تحميل تفاصيل الباقة.</p><button type="button" onClick={()=>setRetry(value=>value+1)}>إعادة المحاولة</button></div>:<p role="status">{selected!=null?'جاري تحميل بيانات الباقة…':'اختر باقتك لعرض بيانات الحساب.'}</p>}
+        {detail?<><HookSlot name="product:single.form.start" context={{product:detail}}/><CategoryAccount key={detail.id} product={detail}/><HookSlot name="product:single.form.end" context={{product:detail}}/><p className="gc-account-hint">أكمل بيانات الحساب ثم اضغط تحقق.</p></>:error?<div role="status"><p>تعذر تحميل تفاصيل الباقة.</p><button type="button" onClick={()=>setRetry(value=>value+1)}>إعادة المحاولة</button></div>:<p role="status">{selected!=null?'جاري تحميل بيانات الباقة…':'اختر باقتك لعرض بيانات الحساب.'}</p>}
       </aside>
       {detail?.description&&<section className="gc-description" aria-label="وصف الباقة"><ProductDescription product={detail}/></section>}
     </div>

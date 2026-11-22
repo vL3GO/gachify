@@ -40,6 +40,7 @@ interface AddToCartFormProps {
   giftingIntro?: string;
   formStartSlot?: ReactNode;
   formEndSlot?: ReactNode;
+  accountLayout?: 'product'|'category';
 }
 
 /** True when the click came from the buy-now widget (`<salla-mini-checkout-widget>`,
@@ -350,6 +351,7 @@ function StickyProductBar({
           (replaces the standalone price section and the "Quantity" label). */}
       <div className="sticky-product-bar__quantity center-between mb-5">
         <StickyPriceDisplay product={product} priceBump={priceBump} />
+        {detectGame(product.name)&&<span className="gf-quantity-label">الكمية</span>}
         <StickyQuantityField product={product} />
       </div>
 
@@ -406,11 +408,14 @@ export function AddToCartForm({
   giftingIntro,
   formStartSlot,
   formEndSlot,
+  accountLayout,
 }: AddToCartFormProps) {
   const [activeCollapse, setActiveCollapse] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [account, setAccount] = useState({uid:'',server:''});
   const [verified, setVerified] = useState<GameProfile|null>(null);
+  const [confirmed,setConfirmed]=useState(false);
+  const receiveVerification=useCallback((profile:GameProfile|null)=>{setVerified(profile);setConfirmed(false);},[]);
   const game = detectGame(product.name);
   const verifyUid = !!game && !!product.options?.some(option => /uid|رقم\s*اللاعب/i.test(String(option.name)) && option.required);
 
@@ -474,11 +479,11 @@ export function AddToCartForm({
   return (
     <form
       ref={formRef}
-      className="form product-form mt-6 flex flex-col gap-8"
+      className={`form product-form mt-6 flex flex-col gap-8 ${accountLayout?`gf-account-layout-${accountLayout}`:''}`}
       encType="multipart/form-data"
       method="post"
-      onClickCapture={event=>{if(verifyUid&&game&&isQuickBuyClick(event)&&!verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))){event.preventDefault();event.stopPropagation();return;}handleQuickBuyClick(event);}}
-      onSubmit={event => { if(verifyUid && game && !verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))){event.preventDefault(); return;} handleSubmit(event); }}
+      onClickCapture={event=>{if(verifyUid&&game&&isQuickBuyClick(event)&&(!verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))||(accountLayout==='category'&&!confirmed))){event.preventDefault();event.stopPropagation();return;}handleQuickBuyClick(event);}}
+      onSubmit={event => { if(verifyUid && game && (!verificationMatches(verified,game.key,accountFields(event.currentTarget,product.options))||(accountLayout==='category'&&!confirmed))){event.preventDefault(); return;} handleSubmit(event); }}
       onChange={handleChange}
     >
       <input type="hidden" name="id" value={product.id} />
@@ -497,14 +502,17 @@ export function AddToCartForm({
         </ProductOptionsPanel>
       )}
 
-      {optionsReady && game && <GameAccountFields key={product.id} product={product} game={game.key} profile={verified} onChange={setAccount} />}
-      {verifyUid && game && <AccountVerification game={game.key} {...account} onVerified={setVerified} />}
+      <div className="gf-account-entry" hidden={accountLayout==='category'&&confirmed}>
+        {optionsReady && game && <GameAccountFields key={product.id} product={product} game={game.key} profile={verified} onChange={setAccount} />}
+        {verifyUid && game && <AccountVerification game={game.key} {...account} automatic={accountLayout==='product'} category={accountLayout==='category'} onVerified={receiveVerification} onContinue={accountLayout==='category'?()=>setConfirmed(true):undefined} />}
+      </div>
+      {accountLayout==='category'&&confirmed&&verified&&<div className="gf-category-account-review"><strong>{verified.username}</strong><p><bdi>{verified.uid}</bdi> · {verified.server}</p><button type="button" onClick={()=>setConfirmed(false)}>تعديل البيانات</button></div>}
 
       {product.has_bundle_products && (
         <SallaMultipleBundleProduct bundleSections={JSON.stringify(product)} />
       )}
 
-      <WeightAndSizeGuideSection product={product} />
+      {(!game||product.is_require_shipping||product.has_size_guide)&&<WeightAndSizeGuideSection product={product} />}
 
       <AttachmentsSection
         product={product}
@@ -520,12 +528,12 @@ export function AddToCartForm({
         </section>
       ) : null}
 
-      <StickyProductBar
+      <div className="gf-purchase-controls" hidden={accountLayout==='category'&&verifyUid&&!confirmed}><StickyProductBar
         product={product}
         stickyAddToCart={stickyAddToCart}
         priceBump={priceBump}
         hasPreorder={hasPreorder}
-      />
+      /></div>
 
       {product.giftable && (
         <SallaGifting
