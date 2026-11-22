@@ -8,5 +8,5 @@ export function EditableHome({components}:{components:HomeComponentData[]}) {
   // The preview server can answer with an empty layout before the browser has the draft headers.
   const {data}=useQuery({...home.queries.components(),enabled:components.length===0,refetchOnMount:'always',retry:false});
   const blocks=useMemo(()=>(components.length?components:data??components).map(block=>({...block,path:block.path?.replace(/^home\./,'')})),[components,data]);
-  return <Home.Component components={blocks}/>;
+  return <div className="gf-store-home"><Home.Component components={blocks}/></div>;
 }

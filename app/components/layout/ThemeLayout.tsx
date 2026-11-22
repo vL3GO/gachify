@@ -1,7 +1,6 @@
 import { GachifyHeader } from '../gachify/Header';
 import { SallaSearchCore as SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { BackToTop } from '../gachify/BackToTop';
-import { useDocumentClass } from '@salla.sa/twilight-theme-engine/hooks/useDocumentClass';
 import { lazy, Suspense, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import themeTranslations from 'virtual:twilight/theme-translations';
@@ -126,7 +125,6 @@ function GlobalModals() {
 
 export function ThemeLayout({ children }: ThemeLayoutProps) {
   const { theme } = useTwilight();
-  useDocumentClass({body:{class:'gachify-revamp theme-gachify'}});
 
   // Fill the web components' strings the store's pack lacks from the theme's
   // locale files, each time a pack loads (`subscribe` also runs at once when one already has).

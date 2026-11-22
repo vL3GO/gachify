@@ -1,5 +1,5 @@
 /* Native React markup for the original Gachify visual system. */
-body.gachify-revamp{background-color:#001114!important;color:#eaf3f4;--color-text:#eaf3f4;--color-primary:#30bfc2;--gf-accent:#4fd2d1}
+body.gachify-revamp{background-color:#001114!important;color:#eaf3f4;--color-text:#eaf3f4;--color-primary:#30bfc2;--gf-accent:#4fd2d1;--gf-page-width:1320px}
 body.gachify-revamp .s-skeleton-search{display:none}
 .gachify-revamp .app-inner{background:transparent}
 .gachify-revamp .gachify-split-hero{display:block!important;width:100%!important;margin:0!important;padding:0!important;min-width:0}
@@ -21,8 +21,8 @@ body.gachify-revamp .s-skeleton-search{display:none}
 @media(max-width:600px){.gachify-revamp .gr-hero-cta{font-size:11px;padding:8px 12px}.gachify-revamp .aali-products-tabs{padding:0 12px}.gachify-revamp .aali-products-tabs>.tabs{grid-template-columns:repeat(5,minmax(115px,1fr));gap:8px}.gachify-revamp .gf-package-grid{grid-template-columns:repeat(2,1fr);gap:10px}.gachify-revamp .gq-pack-art{height:110px}.gachify-revamp .gq-pack-title{font-size:13px}.gachify-revamp .gq-price-after{font-size:16px}.gq .gq-packs{grid-template-columns:repeat(2,1fr)}.gp-metrics{grid-template-columns:repeat(2,1fr)}.gachify-pity{padding:15px}.gp-row{flex-wrap:wrap;gap:6px}.gp-row time{width:100%}.gf-category-intro>.gr-worlds{display:flex;overflow:auto}.gf-category-intro>.gr-worlds .gr-world{flex:0 0 145px}.gachify-revamp .gr-help{padding:20px 14px}}
 .gp-goal,.gp-community{margin:20px 0;padding:20px;border:1px solid #315561;background:#10262f;border-radius:16px;display:grid;gap:14px}.gp-goal h2,.gp-community h2{font-size:22px;font-weight:700}.gp-goal label,.gachify-game-account-fields label{display:grid;gap:7px}.gp-goal form,.gachify-game-account-fields{display:grid;gap:12px}.gp-goal form{margin-top:16px}.gp-goal input,.gachify-game-account-fields input,.gachify-game-account-fields select{width:100%;padding:10px;border:1px solid #3e6170;border-radius:10px;background:#17313c;color:#effbfb}.gp-community table{width:100%;font-size:13px}.gp-community th,.gp-community td{padding:10px;text-align:start;border-bottom:1px solid #315561}.gp-community .gp-board-table{overflow:auto}.gp-community form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 @media(max-width:600px){.gp-toolbar select{min-width:0;width:100%}.gp-community form>input{width:100%}}
-.gachify-revamp .gf-native-footer{padding:35px 24px 0;background:#061a20!important}.gf-native-footer .gf-footer-grid{max-width:1250px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));gap:35px}.gf-native-footer .gr-footer-brand>p{color:#a1bfc4;font-size:13px;margin-block:12px 24px}.gf-native-footer h3{color:#eafafa!important;font-size:18px;font-weight:700;margin-bottom:15px}.gf-native-footer .gr-social-links{display:grid;gap:9px}.gf-native-footer .gr-social-links>a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #244851;background:#0b2830;border-radius:12px}.gf-native-footer .gr-social-icon{font-size:20px;color:#75dbd7}.gf-native-footer .gr-social-arrow{margin-inline-start:auto}.gf-native-footer .gr-footer-links .s-menu-footer-list{display:grid;gap:12px}.gf-native-footer .gf-footer-bottom{max-width:1250px;margin:30px auto 0;padding-block:20px;border-top:1px solid #21414a;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px;color:#9bb6bd}.gp-row>img{border-radius:9px;object-fit:cover;flex-shrink:0}
-@media(max-width:700px){.gf-native-footer .gf-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 15px}.gf-native-footer .gr-footer-brand{grid-column:1/-1}.gf-native-footer .gf-footer-bottom{flex-direction:column}.gf-native-footer .gr-social-links>a{padding:9px;font-size:12px}.gf-native-footer .gr-social-arrow{display:none}}
+.gachify-revamp .gf-native-footer{padding:35px 24px 0;background:#061a20!important}.gf-native-footer .gf-footer-grid{max-width:var(--gf-page-width);margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));grid-template-areas:"brand contact links";gap:18px;padding:22px;border:1px solid #16424c;border-radius:20px;background:linear-gradient(135deg,#062b34aa,#021921cc)}.gf-native-footer .gr-footer-brand{grid-area:brand}.gf-native-footer .footer-contact{grid-area:contact}.gf-native-footer .store-footer__links{grid-area:links}.gf-native-footer .gr-footer-brand>p{color:#a1bfc4;font-size:13px;margin-block:12px 24px}.gf-native-footer h3{color:#eafafa!important;font-size:18px;font-weight:700;margin-bottom:15px}.gf-native-footer .gr-social-links{display:grid;gap:9px}.gf-native-footer .gr-social-links>a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #244851;background:#0b2830;border-radius:12px}.gf-native-footer .gr-social-icon{font-size:20px;color:#75dbd7}.gf-native-footer .gr-social-arrow{margin-inline-start:auto}.gf-native-footer .gr-footer-links .s-menu-footer-list{display:grid;gap:12px}.gf-native-footer .gf-footer-bottom{max-width:var(--gf-page-width);margin:30px auto 0;padding-block:20px;border-top:1px solid #21414a;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px;color:#9bb6bd}.gp-row>img{border-radius:9px;object-fit:cover;flex-shrink:0}
+@media(max-width:700px){.gachify-revamp .gf-native-footer{padding-inline:12px}.gf-native-footer .gf-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"brand brand" "contact ." "links links";gap:18px}.gf-native-footer .gr-footer-brand{grid-column:1/-1}.gf-native-footer .gf-footer-bottom{flex-direction:column}.gf-native-footer .gr-social-links>a{padding:9px;font-size:12px}.gf-native-footer .gr-social-arrow{display:none}}
 .gf-cart-link{position:relative;display:grid;place-items:center;width:32px;height:38px;color:#c1e6e9;font-size:23px}.gf-cart-link>span{position:absolute;inset:0 auto auto -3px;min-width:15px;height:15px;display:grid;place-items:center;background:#bf394f;border-radius:20px;font-size:9px;color:white}
 .gachify-revamp .gf-package-carousel{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-block:6px 12px}.gf-package-carousel::-webkit-scrollbar{display:none}.gf-package-carousel>.gr-card{scroll-snap-align:start;min-width:0}.gf-tamara-tab{position:absolute;inset:auto 8px 8px auto;padding:5px 9px;background:linear-gradient(110deg,#775a90,#345968);border-radius:7px;z-index:3}.gf-tamara-tab img{width:44px;height:14px;object-fit:contain}.gf-installment-banner{max-width:1332px;margin:20px auto;padding:0 24px}.gf-installment-banner img{width:100%;height:auto;display:block;border-radius:18px}
 @media(max-width:1000px){.gachify-revamp .gf-package-carousel{grid-auto-columns:calc((100% - 32px)/3)}}
@@ -37,7 +37,7 @@ html body.theme-gachify #main-content :is(.text-gray-900,.text-gray-800,.text-gr
 
 /* Match the deployed storefront's measured desktop and mobile geometry. */
 .gachify-revamp .gf-native-header{position:relative;z-index:40;background:rgba(0,17,20,.96);border-bottom:1px solid #163840}
-.gf-native-header .header-inner-wrapper{max-width:1380px;margin-inline:auto;display:flex;align-items:center;gap:20px;min-height:100px;padding:16px 10px}
+.gf-native-header .header-inner-wrapper{max-width:calc(var(--gf-page-width) - 20px);margin-inline:auto;display:flex;align-items:center;gap:20px;min-height:100px;padding:16px 10px}
 .gf-native-header .header-logo-wrapper{display:block;flex:0 0 170px}
 .gf-native-header .header-logo-wrapper img{width:170px;height:58px;object-fit:contain;transform:scale(1.2);transform-origin:center}
 .gf-native-header .header-actions{display:flex;align-items:center;gap:20px;order:4}
@@ -109,20 +109,20 @@ html body.theme-gachify.gachify-revamp .aali-products-tabs .tabs.gachify-game-ta
 
 .gachify-banner-slide[data-real-game]{line-height:0}.gachify-banner-slide[data-real-game] .gachify-game-indicator{font-size:15px;font-weight:400;line-height:1.25}
 /* Editor blocks own their content; only adjacent hero/quick blocks share a row. */
-.gachify-revamp #main-content>.gf-editor-block{margin:0 24px;min-width:0}
-.gachify-revamp #main-content>.gf-editor-announcement{margin:0}
+#main-content .gf-store-home>.gf-editor-block{margin:0;min-width:0}
+#main-content .gf-store-home>.gf-editor-announcement{margin:0}
 .gf-editor-block .gf-block-title{font-size:22px;font-weight:800;margin-bottom:18px;text-align:center}
 .gf-editor-quick-topup .gr-quick{container-type:inline-size}.gf-editor-quick-topup .gf-quick-topup{min-height:0!important}.gf-editor-quick-topup .gq-panel{min-height:0!important}
-.gachify-revamp #main-content>.gf-editor-packages .aali-products-tabs{margin:0!important;padding:0 0 40px!important;max-width:none!important;width:100%!important}
-.gachify-revamp #main-content>.gf-editor-packages .gf-package-carousel{padding-block:0}
-.gachify-revamp #main-content>.gf-editor-packages .gr-view-all{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;height:44px;margin:16px auto 0;padding:10px 18px;border:1px solid rgba(104,208,201,.34);border-radius:13px;background:linear-gradient(145deg,rgba(9,37,43,.88),rgba(4,23,28,.94));color:#d4ecf2;font-size:14px;font-weight:700;line-height:18.9px}
-.gachify-revamp #main-content>.gf-editor-packages .gachify-installments{padding-bottom:64px!important}
-.gachify-revamp #main-content>.gf-editor-image-banner .gf-installment-banner{margin:0;padding:0;max-width:none}
-.gachify-revamp #main-content>.gf-editor-help{margin-top:20px}
-.gachify-revamp #main-content>.gf-editor-help .gr-help{margin:0!important;width:100%!important;padding:26px 24px!important}
-.gachify-revamp #main-content>.gf-editor-image-banner{margin:12px 10px 0;padding-top:44px}
+#main-content .gf-store-home>.gf-editor-packages .aali-products-tabs{margin:0!important;padding:0 0 40px!important;max-width:none!important;width:100%!important}
+#main-content .gf-store-home>.gf-editor-packages .gf-package-carousel{padding-block:0}
+#main-content .gf-store-home>.gf-editor-packages .gr-view-all{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;height:44px;margin:16px auto 0;padding:10px 18px;border:1px solid rgba(104,208,201,.34);border-radius:13px;background:linear-gradient(145deg,rgba(9,37,43,.88),rgba(4,23,28,.94));color:#d4ecf2;font-size:14px;font-weight:700;line-height:18.9px}
+#main-content .gf-store-home>.gf-editor-packages .gachify-installments{padding-bottom:64px!important}
+#main-content .gf-store-home>.gf-editor-image-banner .gf-installment-banner{margin:0;padding:0;max-width:none}
+#main-content .gf-store-home>.gf-editor-help{margin-top:20px}
+#main-content .gf-store-home>.gf-editor-help .gr-help{margin:0!important;width:100%!important;padding:26px 24px!important}
+#main-content .gf-store-home>.gf-editor-image-banner{margin:12px 0 0;padding-top:44px}
 .gf-editor-image-banner .gf-installment-banner img{width:100%;height:auto;border:1px solid #24646d;border-radius:20px;background:#052128;box-shadow:inset 0 0 28px #0b3b4244}
-.gachify-revamp #main-content>.gf-editor-hero,.gachify-revamp #main-content>.gf-editor-quick-topup{margin-top:22px}
+#main-content .gf-store-home>.gf-editor-hero,#main-content .gf-store-home>.gf-editor-quick-topup{margin-top:22px}
 .gf-editor-game-links .gr-worlds{margin:0!important}
 .gf-native-header #gr-games-menu{inset-inline-start:0;inset-inline-end:auto;width:min(360px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:10px}
 html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu .gf-menu-links{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;overflow:visible!important;margin:0!important;padding:0!important}
@@ -130,19 +130,23 @@ html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu .gr-worl
 html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu .gr-world-art{width:100%!important;height:100%!important;inset:0!important;opacity:.46!important;object-fit:cover!important;mask-image:linear-gradient(to left,#000,transparent 80%)!important}
 html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu .gr-world-copy{padding:9px 28px!important;min-width:0!important;width:100%!important;white-space:normal!important}
 html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu strong{font-size:12px!important;white-space:normal!important}html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu bdi{font-size:10px!important;white-space:normal!important}
-@media(min-width:901px){
- .gachify-revamp #main-content:has(>.gf-editor-hero+.gf-editor-quick-topup){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;padding-inline:24px}
- .gachify-revamp #main-content:has(>.gf-editor-hero+.gf-editor-quick-topup)>*{grid-column:1/-1}
- .gachify-revamp #main-content:has(>.gf-editor-hero+.gf-editor-quick-topup)>.gf-editor-block{margin-inline:0}
- .gachify-revamp #main-content:has(>.gf-editor-hero+.gf-editor-quick-topup)>.gf-editor-announcement{margin-inline:-24px}
- .gachify-revamp #main-content:has(>.gf-editor-hero+.gf-editor-quick-topup)>.gf-editor-image-banner{margin-inline:-14px}
- .gachify-revamp #main-content:has(>.gf-editor-hero+.gf-editor-quick-topup)>.gf-editor-hero:has(+.gf-editor-quick-topup){grid-column:1}
- .gachify-revamp #main-content:has(>.gf-editor-hero+.gf-editor-quick-topup)>.gf-editor-hero+.gf-editor-quick-topup{grid-column:2}
- .gf-editor-hero+.gf-editor-quick-topup .gq-panel{min-height:calc(62.5cqw - 2px)!important}
+/* The home page owns its grid; all merchant blocks keep their saved order. */
+.gf-store-home{--gf-gutter:24px;display:grid;grid-template-columns:minmax(var(--gf-gutter),calc((100% - var(--gf-page-width))/2)) repeat(2,minmax(0,1fr)) minmax(var(--gf-gutter),calc((100% - var(--gf-page-width))/2));align-items:start}
+#main-content .gf-store-home>*{grid-column:2/4;min-width:0}
+#main-content .gf-store-home>.gf-editor-announcement{grid-column:1/-1;margin:0}
+#main-content .gf-store-home>.gf-editor-hero:has(+.gf-editor-quick-topup){grid-column:2;width:calc(100% - 9px);justify-self:start}
+#main-content .gf-store-home>.gf-editor-hero+.gf-editor-quick-topup{grid-column:3;width:calc(100% - 9px);justify-self:end}
+.gf-editor-hero+.gf-editor-quick-topup .gq-panel{min-height:calc(62.5cqw - 2px)!important}
+@media(max-width:900px){
+ .gf-store-home{--gf-gutter:12px;grid-template-columns:var(--gf-gutter) minmax(0,1fr) var(--gf-gutter)}
+ #main-content .gf-store-home>*{grid-column:2}
+ #main-content .gf-store-home>.gf-editor-announcement{grid-column:1/-1}
+ #main-content .gf-store-home>.gf-editor-hero:has(+.gf-editor-quick-topup),#main-content .gf-store-home>.gf-editor-hero+.gf-editor-quick-topup{grid-column:2;width:100%}
+ #main-content .gf-store-home>.gf-editor-hero,#main-content .gf-store-home>.gf-editor-quick-topup{margin-top:14px}
+ #main-content .gf-store-home>.gf-editor-help .gr-help{padding:20px 16px!important}
 }
-@media(max-width:900px){.gachify-revamp #main-content>.gf-editor-block{margin-inline:12px}.gachify-revamp #main-content>.gf-editor-announcement{margin:0}.gachify-revamp #main-content>.gf-editor-hero,.gachify-revamp #main-content>.gf-editor-quick-topup{margin-top:14px}.gachify-revamp #main-content>.gf-editor-image-banner{margin-inline:10px}.gachify-revamp #main-content>.gf-editor-help .gr-help{padding:20px 16px!important}.gf-native-header #gr-games-menu{position:fixed;inset:125px 12px auto!important;width:calc(100vw - 24px)}}
 html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu:not([hidden]){display:block!important;position:absolute!important;inset:calc(100% + 8px) 0 auto auto!important;transform:none!important;margin:0!important;width:min(360px,calc(100vw - 24px))!important;max-height:70vh!important;overflow:auto!important;padding:10px!important;box-sizing:border-box!important;z-index:100!important}
 @media(max-width:900px){html body.theme-gachify.gachify-revamp .gf-native-header #gr-games-menu:not([hidden]){position:fixed!important;inset:125px 12px auto!important;width:calc(100vw - 24px)!important}}
-@media(max-width:900px){.gachify-revamp #main-content>.gf-editor-help{margin-top:28px}.gq-panel:has(>.gq-games)>.gq-status{margin-top:22px}.gachify-revamp #main-content>.gf-editor-quick-topup:has(+.gf-editor-separator){margin-bottom:16px}.gachify-revamp #main-content>.gf-editor-image-banner{margin-inline:12px}.gachify-revamp #main-content>.gf-editor-packages:has(.gachify-installments){margin-bottom:16px}.gachify-revamp #main-content>.gf-editor-packages .aali-products-tabs{padding-bottom:24px!important}.gachify-revamp #main-content>.gf-editor-packages .gachify-installments{padding-bottom:0!important}}
+@media(max-width:900px){#main-content .gf-store-home>.gf-editor-help{margin-top:28px}.gq-panel:has(>.gq-games)>.gq-status{margin-top:22px}#main-content .gf-store-home>.gf-editor-quick-topup:has(+.gf-editor-separator){margin-bottom:16px}#main-content .gf-store-home>.gf-editor-image-banner{margin-inline:0}#main-content .gf-store-home>.gf-editor-packages:has(.gachify-installments){margin-bottom:16px}#main-content .gf-store-home>.gf-editor-packages .aali-products-tabs{padding-bottom:24px!important}#main-content .gf-store-home>.gf-editor-packages .gachify-installments{padding-bottom:0!important}}
 html body.theme-gachify .gf-package-card .gf-card-buy{gap:6px;height:44px!important;min-height:44px!important;padding:8px;border-color:#21c3d8!important;border-radius:10px;background:linear-gradient(#085669,#02303d);box-shadow:inset 0 0 10px #1bcbe811;color:#fff;font-size:14px}
 @media(max-width:600px){html body.theme-gachify .gf-package-card .gf-card-buy{height:38px!important;min-height:38px!important;font-size:12px}}

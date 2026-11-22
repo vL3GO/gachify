@@ -1,5 +1,5 @@
 /* Game catalog and product pages use the same merchant products and purchase form. */
-#main-content .gf-game-product{width:calc(100% - 48px);max-width:none;margin:20px 24px 40px;padding:0}
+#main-content .gf-game-product{width:calc(100% - 48px);max-width:var(--gf-page-width);margin:20px auto 40px;padding:0}
 .gf-game-product .gr-product-titlebar{margin:0 0 24px;min-height:38px}
 #main-content .gf-game-product-layout{display:grid;grid-template-columns:minmax(0,42.5fr) minmax(0,57.5fr);gap:24px;align-items:start}
 #main-content .gf-game-product-layout>div:first-child{width:100%;margin:0;padding:0;position:relative;top:auto}
@@ -41,7 +41,7 @@
 #main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__quantity{margin:0 0 6px;background:none}
 #main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__btn{margin:0}
 
-#main-content .gf-game-category{margin:24px 40px 40px;min-width:0}
+#main-content .gf-game-category{width:calc(100% - 80px);max-width:var(--gf-page-width);margin:24px auto 40px;min-width:0}
 #main-content .gf-game-category .gf-category-intro{margin:0 0 28px}
 #main-content .gf-game-category .gf-category-intro>.gr-worlds{display:flex;gap:8px;margin:12px 0 0!important;height:80px;overflow-x:auto;scrollbar-width:none}
 #main-content .gf-game-category .gf-category-intro>.gr-worlds .gr-world{flex:0 0 calc((100% - 24px)/4);height:80px;min-height:80px}
@@ -64,7 +64,7 @@
 .gf-game-category .gc-description{grid-column:1/-1;padding:24px;border:1px solid #234a55;border-radius:18px;background:#05232b}
 .gf-game-category .gc-description .product__description{font-size:13px;line-height:1.9;color:#b7d4dc}
 @media(max-width:900px){
- #main-content .gf-game-category{margin:44px 24px 28px}
+ #main-content .gf-game-category{width:calc(100% - 48px);margin:44px auto 28px}
  #main-content .gf-game-category .gf-category-intro>.gr-worlds{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;margin-top:14px!important;gap:8px;overflow:visible}
  #main-content .gf-game-category .gf-category-intro>.gr-worlds .gr-world{width:100%;height:74px;min-height:74px;padding:10px}
  #main-content .gf-game-category .gc-layout{grid-template-columns:1fr;gap:20px}

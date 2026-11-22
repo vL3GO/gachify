@@ -31,10 +31,19 @@ vi.mock('virtual:twilight/theme-translations', () => ({ default: {} }));
 vi.mock('virtual:twilight/schema', () => ({ default: {} }));
 vi.mock('../../app/components/layout/ThemeLayout', () => ({ ThemeLayout: () => null }));
 vi.mock('../../app/styles/app.css?url', () => ({ default: '/app.css' }));
+vi.mock('../../app/styles/gachify-skin.css?url', () => ({ default: '/gachify.css' }));
 vi.mock('../../app/styles/critical.scss?inline', () => ({ default: '.home{color:red}' }));
 vi.mock('../../app/styles/critical-product.scss?inline', () => ({ default: '.pdp{color:blue}' }));
 
 describe('root head', () => {
+  it('renders the theme identity and blocking theme stylesheet before JavaScript runs',async()=>{
+    const {Route}=await import('../../app/routes/__root');
+    const Shell=(Route as unknown as {options:{shellComponent:ComponentType}}).options.shellComponent;
+    const html=renderToString(<Shell/>);
+    expect(html).toContain('<body class="gachify-revamp theme-gachify"');
+    expect(html).toContain('<link rel="stylesheet" href="/gachify.css"');
+    expect(html.indexOf('/gachify.css')).toBeLessThan(html.indexOf('<body'));
+  });
   it('paints the home and product pages from their own critical CSS', async () => {
     const { Route } = await import('../../app/routes/__root');
     const Shell = (Route as unknown as { options: { shellComponent: ComponentType } }).options.shellComponent;

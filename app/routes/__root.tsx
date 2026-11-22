@@ -53,7 +53,7 @@ function RootComponent() {
         <link rel="stylesheet" href={gachifyCssUrl} />
         <ThemeHeadContent />
       </head>
-      <body suppressHydrationWarning>
+      <body className="gachify-revamp theme-gachify" suppressHydrationWarning>
         <noscript>
           To get full functionality of this site you need to enable JavaScript.
           <a href="https://www.enable-javascript.com/" rel="noreferrer" target="_blank">
