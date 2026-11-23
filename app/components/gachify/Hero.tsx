@@ -18,6 +18,11 @@ export function Hero({title='وجهتك لشحن\nألعابك المفضلة',s
   const [rows,setRows]=useState<Banner[]>([]),[rowsGame,setRowsGame]=useState<string|null>(null),[error,setError]=useState('');
   const [updated,setUpdated]=useState(0);
   const game=slide>0?GAMES[slide-1]:null;
+  useEffect(()=>{
+    const controller=new AbortController();
+    for(const item of GAMES.slice(0,4))void calendar(item.key,controller.signal).then(rows=>bannerArtwork(item.key,rows,controller.signal)).catch(()=>{});
+    return()=>controller.abort();
+  },[]);
   useEffect(()=>{const update=()=>{if(!document.hidden)setNow(Date.now());};update();const tick=setInterval(update,1000);document.addEventListener('visibilitychange',update);return()=>{clearInterval(tick);document.removeEventListener('visibilitychange',update);};},[]);
   useEffect(()=>{
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
