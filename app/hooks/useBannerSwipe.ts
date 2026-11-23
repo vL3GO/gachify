@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent, type MouseEvent } from 'react';
 
-export function useBannerSwipe(change:(direction:number)=>void){
+export function useBannerSwipe(change:(direction:number)=>void,enabled=true){
  const pointer=useRef<{id:number;x:number;y:number;moved:boolean}|null>(null);
  const suppressUntil=useRef(0);const [dragging,setDragging]=useState(false);
  const finish=(event:PointerEvent<HTMLElement>,cancelled=false)=>{
@@ -13,7 +13,7 @@ export function useBannerSwipe(change:(direction:number)=>void){
  return {dragging,handlers:{
   onDragStart:(event:MouseEvent<HTMLElement>)=>event.preventDefault(),
   onPointerDown:(event:PointerEvent<HTMLElement>)=>{
-   if((event.target as Element).closest('.gr-hero-cta')||event.button!==0||pointer.current||event.pointerType==='pen')return;
+   if(!enabled||(event.target as Element).closest('.gr-hero-cta')||event.button!==0||pointer.current||event.pointerType==='pen')return;
    pointer.current={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
    if(event.pointerType==='mouse')event.currentTarget.setPointerCapture(event.pointerId);setDragging(true);
   },

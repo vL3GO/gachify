@@ -625,7 +625,7 @@
         },
         {
             "id": "gachify_intro",
-            "label": "إظهار الشعار الأبيض والتغبيش عند فتح المتجر",
+            "label": "إظهار شعار المتجر مع تغبيش أبيض عند الدخول",
             "type": "boolean",
             "format": "switch",
             "required": false,
@@ -826,6 +826,46 @@
             "format": "url",
             "required": false,
             "value": "https://www.tiktok.com/@0Gachify"
+        },
+        {
+            "id": "gachify_cursor",
+            "label": "المؤشر المخصص",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
+            "id": "gachify_scroll_progress",
+            "label": "شريط تقدم التمرير",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
+            "id": "gachify_reveal",
+            "label": "حركة ظهور المحتوى عند التمرير",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
+            "id": "gachify_character_avatar",
+            "label": "صور شخصيات الألعاب في قائمة الحساب",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
+            "id": "gachify_background",
+            "label": "لون خلفية المتجر",
+            "type": "string",
+            "format": "color",
+            "required": false,
+            "value": "#001114"
         }
     ],
     "components": [
@@ -2679,6 +2719,31 @@
                     "format": "image",
                     "required": false,
                     "value": "https://api.gachify.sa/assets/revamp/hero-main-v6.webp"
+                },
+                {
+                    "id": "autoplay",
+                    "label": "التحريك التلقائي",
+                    "type": "boolean",
+                    "format": "switch",
+                    "required": false,
+                    "value": true
+                },
+                {
+                    "id": "draggable",
+                    "label": "السحب بالماوس",
+                    "type": "boolean",
+                    "format": "switch",
+                    "required": false,
+                    "value": true
+                },
+                {
+                    "id": "interval",
+                    "label": "مدة الانتقال التلقائي بالمللي ثانية",
+                    "type": "number",
+                    "format": "integer",
+                    "required": false,
+                    "value": 7500,
+                    "minimum": 1000
                 }
             ]
         },
@@ -3005,6 +3070,31 @@
                             "options": []
                         }
                     ]
+                },
+                {
+                    "id": "autoplay",
+                    "label": "التحريك التلقائي",
+                    "type": "boolean",
+                    "format": "switch",
+                    "required": false,
+                    "value": true
+                },
+                {
+                    "id": "draggable",
+                    "label": "السحب بالماوس",
+                    "type": "boolean",
+                    "format": "switch",
+                    "required": false,
+                    "value": true
+                },
+                {
+                    "id": "interval",
+                    "label": "مدة الانتقال التلقائي بالمللي ثانية",
+                    "type": "number",
+                    "format": "integer",
+                    "required": false,
+                    "value": 4500,
+                    "minimum": 1000
                 }
             ]
         },
@@ -3156,6 +3246,31 @@
                             "options": []
                         }
                     ]
+                },
+                {
+                    "id": "autoplay",
+                    "label": "التحريك التلقائي",
+                    "type": "boolean",
+                    "format": "switch",
+                    "required": false,
+                    "value": true
+                },
+                {
+                    "id": "draggable",
+                    "label": "السحب بالماوس",
+                    "type": "boolean",
+                    "format": "switch",
+                    "required": false,
+                    "value": true
+                },
+                {
+                    "id": "interval",
+                    "label": "مدة الانتقال التلقائي بالمللي ثانية",
+                    "type": "number",
+                    "format": "integer",
+                    "required": false,
+                    "value": 4500,
+                    "minimum": 1000
                 }
             ]
         },

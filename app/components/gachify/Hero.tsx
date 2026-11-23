@@ -11,10 +11,10 @@ function BannerArtwork({banner}:{banner:Banner}) {
   return <div className="gf-live-art" data-kind={banner.artKind||'scene'}><img className={`gf-stage-image ${ready?'is-ready':''}`} src={backup?banner.backupImage:banner.image} alt={banner.name} decoding="async" referrerPolicy="no-referrer" onLoad={event=>{if(event.currentTarget.naturalWidth<600||event.currentTarget.naturalHeight<300){setFailed(true);return;}setReady(true);}} onError={()=>{if(banner.backupImage&&!backup)setBackup(true);else setFailed(true);}}/></div>;
 }
 
-export function Hero({title='وجهتك لشحن\nألعابك المفضلة',subtitle='اختر لعبتك وباقتك، والباقي علينا.',buttonText='استعرض باقات الألعاب ←',buttonUrl='#gr-games',image=ASSETS+'/revamp/hero-main-v6.webp'}:{title?:string;subtitle?:string;buttonText?:string;buttonUrl?:string;image?:string}) {
+export function Hero({title='وجهتك لشحن\nألعابك المفضلة',subtitle='اختر لعبتك وباقتك، والباقي علينا.',buttonText='استعرض باقات الألعاب ←',buttonUrl='#gr-games',image=ASSETS+'/revamp/hero-main-v6.webp',autoplay=true,interval=7500,draggable=true}:{title?:string;subtitle?:string;buttonText?:string;buttonUrl?:string;image?:string;autoplay?:boolean;interval?:number;draggable?:boolean}) {
   const [slide,setSlide]=useState(0),[server,setServer]=useState('eu'),[now,setNow]=useState<number|null>(null),[paused,setPaused]=useState(false);
   const mainArtwork=image===ASSETS+'/revamp/hero-main-v6.webp'?homeArtwork:image;
-  const swipe=useBannerSwipe(direction=>setSlide(value=>(value+direction+5)%5));
+  const swipe=useBannerSwipe(direction=>setSlide(value=>(value+direction+5)%5),draggable);
   const [rows,setRows]=useState<Banner[]>([]),[rowsGame,setRowsGame]=useState<string|null>(null),[error,setError]=useState('');
   const [updated,setUpdated]=useState(0);
   const game=slide>0?GAMES[slide-1]:null;
@@ -27,10 +27,10 @@ export function Hero({title='وجهتك لشحن\nألعابك المفضلة',s
   useEffect(()=>{
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer:ReturnType<typeof setInterval>|undefined;
-    const update=()=>{clearInterval(timer);if(!paused&&!motion.matches&&!document.hidden)timer=setInterval(()=>setSlide(value=>(value+1)%5),7500);};
+    const update=()=>{clearInterval(timer);if(autoplay&&!paused&&!motion.matches&&!document.hidden)timer=setInterval(()=>setSlide(value=>(value+1)%5),Number.isFinite(interval)?Math.max(1000,interval):7500);};
     update();motion.addEventListener('change',update);document.addEventListener('visibilitychange',update);
     return()=>{clearInterval(timer);motion.removeEventListener('change',update);document.removeEventListener('visibilitychange',update);};
-  },[paused]);
+  },[paused,autoplay,interval]);
   useEffect(()=>{
     const controller=new AbortController();setRows([]);setError('');
     if(!game)return()=>controller.abort();

@@ -2,6 +2,12 @@ import {afterEach,expect,it,vi} from 'vitest';
 import {act,cleanup,renderHook} from '@testing-library/react';
 import {useBannerSwipe} from '../../app/hooks/useBannerSwipe';
 afterEach(cleanup);
+it('does not capture or change banners when the merchant disables dragging',()=>{
+ const change=vi.fn(),capture=vi.fn(),{result}=renderHook(()=>useBannerSwipe(change,false));
+ const event=(x:number)=>({pointerId:1,clientX:x,clientY:10,button:0,pointerType:'mouse',target:document.createElement('img'),currentTarget:{clientWidth:600,setPointerCapture:capture}} as any);
+ act(()=>result.current.handlers.onPointerDown(event(200)));act(()=>result.current.handlers.onPointerUp(event(50)));
+ expect(capture).not.toHaveBeenCalled();expect(change).not.toHaveBeenCalled();
+});
 it('changes one banner for a horizontal swipe and suppresses the resulting click',()=>{
  const change=vi.fn(),{result}=renderHook(()=>useBannerSwipe(change));
  const currentTarget={clientWidth:600,setPointerCapture:vi.fn(),hasPointerCapture:()=>true,releasePointerCapture:vi.fn()};

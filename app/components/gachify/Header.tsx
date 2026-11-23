@@ -1,3 +1,4 @@
+import { CharacterAvatar } from './CharacterAvatar';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks/HookSlot';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
@@ -32,7 +33,7 @@ export function GachifyHeader() {
   useEffect(()=>{setOpen(false);setSearch(false);},[pathname]);
   useEffect(()=>{const close=(event:PointerEvent)=>{if(!dropdown.current?.contains(event.target as Node))setOpen(false);};document.addEventListener('pointerdown',close);return()=>document.removeEventListener('pointerdown',close);},[]);
   return <><header className="store-header gf-native-header"><HookSlot name="header:start"/><div id="mainnav" className="main-nav-container"><div className="inner"><div className="container header-inner-wrapper">
-    <Link href="/" className="header-logo-wrapper"><img src={typeof theme?.settings?.gachify_logo==='string'?theme.settings.gachify_logo:`${ASSETS}/revamp/logo.webp`} alt={store.name||'Gachify'} width="160" height="70" fetchPriority="high"/></Link><div className="header-actions"><SallaUserMenu avatarOnly={false} showHeader showTrigger/><CartLink/></div>
+    <Link href="/" className="header-logo-wrapper"><img src={typeof theme?.settings?.gachify_logo==='string'?theme.settings.gachify_logo:`${ASSETS}/revamp/logo.webp`} alt={store.name||'Gachify'} width="160" height="70" fetchPriority="high"/></Link><div className="header-actions"><SallaUserMenu avatarOnly={false} showHeader showTrigger>{theme?.settings?.gachify_character_avatar!==false&&<div slot="trigger" className="s-user-menu-trigger"><CharacterAvatar/><span>{'{first_name} {last_name}'}</span><i className="sicon-keyboard_arrow_down" aria-hidden="true"/></div>}</SallaUserMenu><CartLink/></div>
     <nav className="gr-nav" aria-label="تنقل المتجر"><Link href="/">الرئيسية</Link><div className={`gr-games-dropdown ${open?'is-open':''}`} ref={dropdown} onKeyDown={event=>{if(event.key==='Escape')setOpen(false);}}><button type="button" className="gr-games-trigger" aria-expanded={open} aria-controls="gr-games-menu" onClick={()=>setOpen(value=>!value)}>الألعاب</button><div id="gr-games-menu" className="gr-games-menu" hidden={!open}><GameLinks menu bindings={bindings}/></div></div><Link href={`/-/c${bindings[0]?.category??categoryId(GAMES[0],theme?.settings)}`}>الباقات</Link><Link href="/#gr-help">المساعدة</Link><Link href={pityUrl}>سجل السحبات</Link></nav><button type="button" className="gr-search" aria-label="فتح البحث" onClick={()=>setSearch(true)}>ابحث عن لعبة أو باقة…</button>
   </div></div></div><HookSlot name="header:end"/></header>{search&&<Suspense fallback={null}><SmartSearch onClose={()=>setSearch(false)}/></Suspense>}</>;
 }

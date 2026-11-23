@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
+export type TabMotion = {autoplay?:boolean; interval?:number; draggable?:boolean};
+
 // The original storefront advances one tab every 4.5 seconds on desktop.
-export function useGameTabsAutoscroll<T extends HTMLElement>() {
+export function useGameTabsAutoscroll<T extends HTMLElement>({autoplay=true,interval=4500,draggable=true}:TabMotion={}) {
   const ref = useRef<T>(null);
   const [dragging,setDragging]=useState(false);
   useEffect(() => {
@@ -12,7 +14,7 @@ export function useGameTabsAutoscroll<T extends HTMLElement>() {
     let suppress=false;
     let releaseTimer:ReturnType<typeof setTimeout>|undefined;
     const down=(event:PointerEvent)=>{
-      if(window.matchMedia('(min-width:901px)').matches&&event.pointerType==='mouse'&&event.button===0) drag={id:event.pointerId,x:event.clientX,start:list.scrollLeft,moved:false};
+      if(draggable&&window.matchMedia('(min-width:901px)').matches&&event.pointerType==='mouse'&&event.button===0) drag={id:event.pointerId,x:event.clientX,start:list.scrollLeft,moved:false};
     };
     const move=(event:PointerEvent)=>{
       if(!drag||event.pointerId!==drag.id)return;
@@ -42,7 +44,7 @@ export function useGameTabsAutoscroll<T extends HTMLElement>() {
     list.addEventListener('pointerdown', pause, true);
     list.addEventListener('wheel', pause, { passive: true, capture: true });
     const timer = window.setInterval(() => {
-      if (document.hidden || !window.matchMedia('(min-width:901px)').matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      if (!autoplay || document.hidden || !window.matchMedia('(min-width:901px)').matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
       if (drag || list.matches(':hover,:focus-within') || Date.now() < pausedUntil) return;
       const box = list.getBoundingClientRect();
       if (box.bottom <= 0 || box.top >= window.innerHeight) return;
@@ -53,13 +55,13 @@ export function useGameTabsAutoscroll<T extends HTMLElement>() {
       const step = (list.firstElementChild?.getBoundingClientRect().width || list.clientWidth / 4) + gap;
       if (Math.abs(list.scrollLeft) >= max - 3) list.scrollTo({ left: 0, behavior: 'smooth' });
       else list.scrollBy({ left: styles.direction === 'rtl' ? -step : step, behavior: 'smooth' });
-    }, 4500);
+    }, Number.isFinite(interval)?Math.max(1000,interval):4500);
     return () => {
       window.clearInterval(timer);clearTimeout(releaseTimer);
       list.removeEventListener('pointerdown',down);list.removeEventListener('pointermove',move);list.removeEventListener('pointerup',up);list.removeEventListener('pointercancel',cancel);list.removeEventListener('click',click,true);list.removeEventListener('dragstart',nativeDrag);
       list.removeEventListener('pointerdown', pause, true);
       list.removeEventListener('wheel', pause, true);
     };
-  }, []);
+  }, [autoplay,interval,draggable]);
   return {ref,dragging};
 }

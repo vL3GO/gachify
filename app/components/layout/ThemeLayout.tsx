@@ -1,3 +1,4 @@
+import { ContentReveal, ScrollProgress, StoreCursor } from '../gachify/StoreEffects';
 import { GachifyHeader } from '../gachify/Header';
 
 import { SallaSearchCore as SallaSearch } from '@salla.sa/twilight-components-react/search';
@@ -145,7 +146,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   return (
     <>
 
-      <div
+      <ContentReveal enabled={theme?.settings?.gachify_reveal!==false}><div
         className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
         suppressHydrationWarning
       >
@@ -160,7 +161,9 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
             waiting, React found their nodes, failed to hydrate (React #418) and dropped them. */}
         {theme?.settings?.gachify_show_footer!==false&&<GachifyFooter />}
 
-      </div>
+      </div></ContentReveal>
+      {theme?.settings?.gachify_cursor!==false&&<StoreCursor />}
+      {theme?.settings?.gachify_scroll_progress!==false&&<ScrollProgress />}
 
       <GlobalModals />
       {/* The modal must receive app search events before the footer enters the viewport. */}

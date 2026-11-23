@@ -1,5 +1,5 @@
 /* Native React markup for the original Gachify visual system. */
-body.gachify-revamp{background-color:#001114!important;color:#eaf3f4;--color-text:#eaf3f4;--color-primary:#30bfc2;--gf-accent:#4fd2d1;--gf-page-width:1320px}
+body.gachify-revamp{background-color:var(--gf-store-background,#001114)!important;color:#eaf3f4;--color-text:#eaf3f4;--color-primary:#30bfc2;--gf-accent:#4fd2d1;--gf-page-width:1320px}
 body.gachify-revamp .s-skeleton-search{display:none}
 .gachify-revamp .app-inner{background:transparent}
 .gachify-revamp .gachify-split-hero{display:block!important;width:100%!important;margin:0!important;padding:0!important;min-width:0}

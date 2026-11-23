@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type CSSProperties } from 'react';
 import { Scripts, Outlet } from '@tanstack/react-router';
 import { TwilightProvider } from '@salla.sa/twilight-theme-engine';
 import {
@@ -44,6 +44,7 @@ const CRITICAL_CSS = {
 function RootComponent() {
   const ctx = getTwilightContext();
   const settings=ctx.settings?.theme?.settings;
+  const background=typeof settings?.gachify_background==='string'&&/^#[0-9a-f]{6}$/i.test(settings.gachify_background)?settings.gachify_background:'#001114';
   const intro=settings?.gachify_intro!==false;
   const logo=typeof settings?.gachify_logo==='string'?settings.gachify_logo:DEFAULT_INTRO_LOGO;
   const fontUrl=ctx.settings?.theme?.font?.url||ctx.settings?.theme?.font?.path;
@@ -63,7 +64,7 @@ function RootComponent() {
         <link rel="stylesheet" href={gachifyCssUrl} />
         <ThemeHeadContent />
       </head>
-      <body className="gachify-revamp theme-gachify" suppressHydrationWarning>
+      <body className="gachify-revamp theme-gachify" style={{'--gf-store-background':background} as CSSProperties} suppressHydrationWarning>
         <noscript>
           To get full functionality of this site you need to enable JavaScript.
           <a href="https://www.enable-javascript.com/" rel="noreferrer" target="_blank">
