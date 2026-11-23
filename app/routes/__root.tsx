@@ -44,7 +44,7 @@ const CRITICAL_CSS = {
 function RootComponent() {
   const ctx = getTwilightContext();
   const settings=ctx.settings?.theme?.settings;
-  const intro=ctx.routeId===HOME_ROUTE_ID&&settings?.gachify_intro!==false;
+  const intro=ctx.routeId==='index'&&settings?.gachify_intro!==false;
   const logo=typeof settings?.gachify_logo==='string'?settings.gachify_logo:DEFAULT_INTRO_LOGO;
   return (
     <html lang={ctx.locale} dir={ctx.dir} suppressHydrationWarning>

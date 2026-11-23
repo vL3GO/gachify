@@ -8,5 +8,7 @@ it('renders the first banner image where its positioning selector can match befo
   root.innerHTML=renderToString(<Hero/>);
   const image=root.querySelector('.gachify-banner-slide>img.gf-home-official-art');
   expect(image).not.toBeNull();
+  expect(image?.getAttribute('src')).not.toContain('api.gachify.sa');
+  expect(image?.getAttribute('src')).toContain('hero-main-v6');
   expect(image?.getAttribute('fetchPriority')?.toLowerCase()).toBe('high');
 });

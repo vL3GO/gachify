@@ -7,7 +7,7 @@ import { renderToString } from 'react-dom/server';
 import type { ThemeStylesheetProps } from '@salla.sa/twilight-theme-engine/tanstack';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../app/lib/routeIds';
 
-const rendered = vi.hoisted(() => ({ stylesheet: null as ThemeStylesheetProps | null, routeId:'/{-$locale}/', settings:{} as Record<string,unknown> }));
+const rendered = vi.hoisted(() => ({ stylesheet: null as ThemeStylesheetProps | null, routeId:'index', settings:{} as Record<string,unknown> }));
 
 vi.mock('@tanstack/react-router', () => ({
   Scripts: () => null,
@@ -48,9 +48,9 @@ describe('root head', () => {
     rendered.settings={gachify_intro:false};
     expect(renderToString(<Shell/>)).not.toContain('class="gf-store-intro"');
     rendered.settings={};
-    rendered.routeId=PRODUCT_ROUTE_ID;
+    rendered.routeId='product.single';
     expect(renderToString(<Shell/>)).not.toContain('class="gf-store-intro"');
-    rendered.routeId=HOME_ROUTE_ID;
+    rendered.routeId='index';
   });
   it('renders the theme identity and blocking theme stylesheet before JavaScript runs',async()=>{
     const {Route}=await import('../../app/routes/__root');
