@@ -624,6 +624,14 @@
             "value": true
         },
         {
+            "id": "gachify_intro",
+            "label": "إظهار الشعار الأبيض والتغبيش عند فتح المتجر",
+            "type": "boolean",
+            "format": "switch",
+            "required": false,
+            "value": true
+        },
+        {
             "id": "gachify_show_footer",
             "label": "إظهار تذييل قاتشفاي",
             "type": "boolean",
