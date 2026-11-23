@@ -15,7 +15,7 @@ export function Hero({title='وجهتك لشحن\nألعابك المفضلة',s
   const [slide,setSlide]=useState(0),[server,setServer]=useState('eu'),[now,setNow]=useState<number|null>(null),[paused,setPaused]=useState(false);
   const mainArtwork=image===ASSETS+'/revamp/hero-main-v6.webp'?homeArtwork:image;
   const swipe=useBannerSwipe(direction=>setSlide(value=>(value+direction+5)%5));
-  const [rows,setRows]=useState<Banner[]>([]),[error,setError]=useState('');
+  const [rows,setRows]=useState<Banner[]>([]),[rowsGame,setRowsGame]=useState<string|null>(null),[error,setError]=useState('');
   const [updated,setUpdated]=useState(0);
   const game=slide>0?GAMES[slide-1]:null;
   useEffect(()=>{const update=()=>{if(!document.hidden)setNow(Date.now());};update();const tick=setInterval(update,1000);document.addEventListener('visibilitychange',update);return()=>{clearInterval(tick);document.removeEventListener('visibilitychange',update);};},[]);
@@ -29,10 +29,10 @@ export function Hero({title='وجهتك لشحن\nألعابك المفضلة',s
   useEffect(()=>{
     const controller=new AbortController();setRows([]);setError('');
     if(!game)return()=>controller.abort();
-    const load=()=>{const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(12000)]);void calendar(game.key,signal).then(data=>{if(controller.signal.aborted)return;setRows(data);setUpdated(Date.now());setError('');void bannerArtwork(game.key,data,signal).then(art=>{if(!controller.signal.aborted)setRows(art);}).catch(()=>{});}).catch(()=>{if(!controller.signal.aborted)setError('تعذر تحديث موعد البانر.');});};
+    const load=()=>{const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(12000)]);void calendar(game.key,signal).then(data=>{if(controller.signal.aborted)return;setRows(data);setRowsGame(game.key);setUpdated(Date.now());setError('');void bannerArtwork(game.key,data,signal).then(art=>{if(!controller.signal.aborted)setRows(art);}).catch(()=>{});}).catch(()=>{if(!controller.signal.aborted)setError('تعذر تحديث موعد البانر.');});};
     load();const refresh=setInterval(load,300000);return()=>{controller.abort();clearInterval(refresh);};
   },[game]);
-  const fresh=now&&now-updated<1200000;
+  const fresh=rowsGame===game?.key&&now&&now-updated<1200000;
   const active=fresh?rows.filter(item=>item.times[server]?.start<=now&&item.times[server]?.end>now):[];
   const upcoming=fresh?rows.filter(item=>item.times[server]?.start>now):[];
   const first=upcoming.length?Math.min(...upcoming.map(item=>item.times[server].start)):null;
@@ -45,7 +45,7 @@ export function Hero({title='وجهتك لشحن\nألعابك المفضلة',s
   return <section className="gachify-split-hero" aria-label="ألعاب المتجر وبانر الشحن" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setPaused(false);}}>
     <div className="gachify-split-banner"><div {...swipe.handlers} className={`banner gachify-countdown-host ${swipe.dragging?'is-dragging':''} ${game?'':'gr-native-main'}`}>
       <div data-real-game={game?.key} data-gr-wide={game?'1':undefined} className={`gachify-banner-slide is-active is-current ${game?'gr-wide-art':'gr-main-slide gr-main-art-ready'}`}>
-        {shown&&<BannerArtwork key={`${shown.id}:${shown.image}`} banner={shown}/>}<img className="gf-home-official-art" src={game?`${ASSETS}/topup/modern/home/${game.key}-current-modest-v3.webp?v=20261011-modest-v3`:mainArtwork} alt={game?`بانر ${game.name}`:'وجهتك لشحن ألعابك المفضلة'} fetchPriority={slide===0?'high':'auto'} />
+        {shown&&<BannerArtwork key={`${shown.id}:${shown.image}`} banner={shown}/>}{!game&&<img className="gf-home-official-art" src={mainArtwork} alt="وجهتك لشحن ألعابك المفضلة" fetchPriority="high"/>}
         {!game?<><div className="gr-hero-intro"><h2>{title.split('\n').map((line,index)=><span key={index} style={{display:'block'}}>{line}</span>)}</h2><p>{subtitle}</p><Link className="gr-hero-cta" href={buttonUrl}>{buttonText}</Link></div><img className="gr-hero-logo gr-main-store-logo" src={`${ASSETS}/revamp/logo.webp`} alt="Gachify"/></>:<><div className="gachify-game-indicator" data-game={game.key}><img className="gachify-game-wordmark gr-hero-logo" src={game.key==='hsr'?ASSETS+'/topup/modern/banners/hsr-logo.webp?v=20261011':ASSETS+'/topup/modern/banners/'+game.key+'-home-logo.webp?v=20261011b'} alt={game.name}/></div><img className="gr-hero-logo gr-slide-logo" src={`${ASSETS}/revamp/logo.webp`} alt="Gachify" /><div className="gachify-countdown is-active" dir="rtl"><h2 className="gf-live-heading">{current.length?(active.length?'البانر الحالي':'البانر القادم'):'بانرات اللعبة'}</h2><p className="gachify-countdown-featured">{shown?.name||Array.from(new Set(current.map(item=>item.name))).join(' · ')}</p><p className="gachify-countdown-label">{active.length?'المتبقي على نهاية البانر':'المتبقي على بداية البانر'}</p><div className="gachify-countdown-digits" dir="ltr">{values.map((value,index)=><div className="gachify-countdown-unit" key={index}><b>{value}</b><span>{['يوم','ساعة','دقيقة','ثانية'][index]}</span></div>)}</div><p className="gachify-countdown-status" role="status">{error||(!rows.length?'جاري تحديث موعد البانر…':!current.length?'لا يوجد بانر نشط حاليًا.':'')}</p></div><p className="gachify-banner-server">سيرفر {SERVERS.find(item=>item.id===server)?.name}</p></>}
       </div></div><div className="gachify-banner-footer"><div className="gachify-banner-controls" aria-label="اختيار البانر">{['البانر الرئيسي',...GAMES.slice(0,4).map(item=>`بانر ${item.ar}`)].map((label,index)=><button type="button" key={label} className={`gachify-banner-dot ${slide===index?'is-active':''}`} aria-label={label} aria-pressed={slide===index} onClick={()=>setSlide(index)} />)}</div>{game&&<div className="gachify-server-options" aria-label="سيرفر اللعبة">{SERVERS.filter(item=>game.key==='wuwa'||item.id!=='sea').map(item=><button type="button" key={item.id} aria-pressed={server===item.id} onClick={()=>setServer(item.id)}>{item.name}</button>)}</div>}</div></div>
   </section>;

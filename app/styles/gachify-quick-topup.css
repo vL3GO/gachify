@@ -23,7 +23,7 @@
 @media(max-width:900px){.gf-quick-topup .gq-stage{overflow:visible;flex:none}.gf-quick-topup .gq-packs{grid-template-columns:repeat(2,minmax(0,1fr))}.gf-quick-topup .gq-method-choice{min-height:76px}}
 .gf-quick-topup .gq-account-title{gap:10px;margin:0}
 .gf-quick-topup .gq-account-title h4{font-size:13px;font-weight:600;line-height:1.6}
-.gf-quick-topup .gq-account-entry{display:grid;gap:6px 10px}
+.gf-quick-topup .gq-account-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"server saved" "uid ." "guide verification";gap:8px 10px}
 .gf-quick-topup [hidden]{display:none!important}
 .gf-quick-topup .gq-check{min-height:36px;width:calc(50% - 5px);padding:5px 8px;background:#e3ba64;border:1px solid #f0d28e;border-radius:9px;color:#172a2d;font-size:11px;font-weight:800;line-height:1.6}
 .gf-quick-topup .gf-account-continue,.gf-quick-topup .gq-buy{border:1px solid #40ded1;border-radius:10px;background:#40ded1;color:#062226;font-size:12px;padding:9px;font-weight:700}
@@ -32,3 +32,29 @@
 .gf-quick-topup .gq-add{border:0;border-radius:10px;background:#00b8b0;color:#062226;font-size:12px;font-weight:800;padding:9px 12px}
 .gf-quick-topup .gq-edit{display:block;margin:12px auto 0;border:0;background:transparent;color:#cfe5e5;font-size:11px;padding:0}
 .gf-quick-topup .gq-summary{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin:0 0 10px;background:#092930;border:1px solid #1d4850;border-radius:10px}
+
+.gf-quick-topup .gq-form>fieldset{min-width:0;margin:0;padding:0;border:0}
+.gf-quick-topup .gq-account-title>span{display:none}
+.gf-quick-topup .gq-account-entry .gachify-game-account-fields,.gf-quick-topup .gq-account-entry .gachify-account-verification{display:contents}
+.gf-quick-topup .gq-account-entry .gf-account-server{grid-area:server;display:block;min-width:0;margin:0;padding:0;border:0}
+.gf-quick-topup .gf-account-uid{grid-area:uid;min-width:0;display:block}
+.gf-quick-topup .gf-account-saved{grid-area:saved;align-self:end}
+.gf-quick-topup .gf-account-save{grid-column:1/-1}
+.gf-quick-topup .gf-saved-account-manager,.gf-quick-topup .gf-saved-account-message{grid-column:1/-1}
+.gf-quick-topup .gf-saved-account-message:empty{display:none}
+.gf-quick-topup .gf-account-uid input{display:block;width:100%;min-height:46px;margin:6px 0 0;padding:10px;border:1px solid #215b69;border-radius:9px;font-size:12px}
+.gf-quick-topup .gf-account-saved select{width:100%;height:40px;font-size:11px}
+.gf-quick-topup .gf-uid-guide{grid-area:guide;margin:0;border:1px solid #244851;border-radius:9px;background:#092329;font-size:11px}
+.gf-quick-topup .gf-uid-guide summary{padding:10px;cursor:pointer;color:#40ded1;font-weight:700}
+.gf-quick-topup .gf-uid-guide>div{padding:10px;font-size:11px}
+.gf-quick-topup .gq-check{grid-area:verification;width:100%;height:36px;align-self:start}
+.gf-quick-topup .gachify-account-verification>[role=status]{grid-column:1/-1}
+.gf-quick-topup .gf-account-continue{grid-column:1/-1}
+.gf-quick-topup .gq-account-pack{display:flex;align-items:center;gap:8px;padding:6px 8px;min-height:44px}
+.gf-quick-topup .gq-account-pack .gq-pack-art{flex:0 0 28px;width:28px;height:28px;grid-row:auto}
+.gf-quick-topup .gq-account-pack-text{flex:1;min-width:0;font-size:11px;line-height:1.4}
+.gf-quick-topup .gq-change-pack{padding:5px 8px;border:1px solid #24616b;border-radius:8px;background:#062b33;color:#40ded1;font-size:10px}
+@media(max-width:600px){.gf-quick-topup .gq-account-entry{grid-template-columns:1fr;grid-template-areas:"server" "saved" "uid" "guide" "verification"}.gf-quick-topup .gq-account-pack{flex-basis:70%}}
+
+.gf-quick-topup .gachify-account-verification>[role=status]:empty{display:none}
+@media(min-width:901px){.gr-quick .gf-quick-topup{height:62.5cqw!important;min-height:0}.gr-quick .gq-panel{height:100%;min-height:0}}
