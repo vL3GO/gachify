@@ -7,7 +7,7 @@ import { renderToString } from 'react-dom/server';
 import type { ThemeStylesheetProps } from '@salla.sa/twilight-theme-engine/tanstack';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../app/lib/routeIds';
 
-const rendered = vi.hoisted(() => ({ stylesheet: null as ThemeStylesheetProps | null }));
+const rendered = vi.hoisted(() => ({ stylesheet: null as ThemeStylesheetProps | null, routeId:'/{-$locale}/', settings:{} as Record<string,unknown> }));
 
 vi.mock('@tanstack/react-router', () => ({
   Scripts: () => null,
@@ -15,11 +15,11 @@ vi.mock('@tanstack/react-router', () => ({
 }));
 vi.mock('@tanstack/react-router-devtools', () => ({ TanStackRouterDevtools: () => null }));
 vi.mock('@salla.sa/twilight-theme-engine', () => ({
-  TwilightProvider: ({ children }: { children?: unknown }) => children,
+  TwilightProvider: ({ children }: { children?: unknown }) => <div data-provider="true">{children as React.ReactNode}</div>,
 }));
 vi.mock('@salla.sa/twilight-theme-engine/tanstack', () => ({
   createTwilightRootRoute: () => (options: object) => ({ options: { beforeLoad: () => undefined, ...options } }),
-  getTwilightContext: () => ({ locale: 'ar', dir: 'rtl' }),
+  getTwilightContext: () => ({ locale: 'ar', dir: 'rtl',routeId:rendered.routeId,settings:{theme:{settings:rendered.settings}} }),
   updateTwilightContext: vi.fn(),
   ThemeStylesheet: (props: ThemeStylesheetProps) => {
     rendered.stylesheet = props;
@@ -36,6 +36,22 @@ vi.mock('../../app/styles/critical.scss?inline', () => ({ default: '.home{color:
 vi.mock('../../app/styles/critical-product.scss?inline', () => ({ default: '.pdp{color:blue}' }));
 
 describe('root head', () => {
+  it('renders one original-color intro outside the provider and preloads its logo',async()=>{
+    rendered.settings={gachify_logo:'https://example.com/logo.webp'};
+    const {Route}=await import('../../app/routes/__root');
+    const Shell=(Route as unknown as {options:{shellComponent:ComponentType}}).options.shellComponent;
+    const html=renderToString(<Shell/>);
+    expect(html.match(/class="gf-store-intro"/g)).toHaveLength(1);
+    expect(html.indexOf('class="gf-store-intro"')).toBeLessThan(html.indexOf('data-provider'));
+    expect(html).toContain('rel="preload" as="image" href="https://example.com/logo.webp"');
+    expect(html).not.toContain('brightness(0)');
+    rendered.settings={gachify_intro:false};
+    expect(renderToString(<Shell/>)).not.toContain('class="gf-store-intro"');
+    rendered.settings={};
+    rendered.routeId=PRODUCT_ROUTE_ID;
+    expect(renderToString(<Shell/>)).not.toContain('class="gf-store-intro"');
+    rendered.routeId=HOME_ROUTE_ID;
+  });
   it('renders the theme identity and blocking theme stylesheet before JavaScript runs',async()=>{
     const {Route}=await import('../../app/routes/__root');
     const Shell=(Route as unknown as {options:{shellComponent:ComponentType}}).options.shellComponent;

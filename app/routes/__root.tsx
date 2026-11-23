@@ -10,6 +10,7 @@ import {
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import themeTranslations from 'virtual:twilight/theme-translations';
 import devSchema from 'virtual:twilight/schema';
+import { StoreIntro, DEFAULT_INTRO_LOGO } from '../components/gachify/StoreIntro';
 import { ThemeLayout } from '../components/layout/ThemeLayout';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../lib/routeIds';
 import { withVersionSettings } from '../lib/versionSettings';
@@ -42,6 +43,9 @@ const CRITICAL_CSS = {
 
 function RootComponent() {
   const ctx = getTwilightContext();
+  const settings=ctx.settings?.theme?.settings;
+  const intro=ctx.routeId===HOME_ROUTE_ID&&settings?.gachify_intro!==false;
+  const logo=typeof settings?.gachify_logo==='string'?settings.gachify_logo:DEFAULT_INTRO_LOGO;
   return (
     <html lang={ctx.locale} dir={ctx.dir} suppressHydrationWarning>
       <head>
@@ -49,6 +53,7 @@ function RootComponent() {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <style>{introCss}</style>
+        {intro&&<link rel="preload" as="image" href={logo} fetchPriority="high"/>}
         {/* Home and product paint from inline critical CSS; `bootClient` adds the full sheet once
             their first screen has painted. Other routes: the full sheet blocks, as before. */}
         <ThemeStylesheet href={appCssUrl} critical={CRITICAL_CSS} />
@@ -63,6 +68,8 @@ function RootComponent() {
           </a>
           .
         </noscript>
+        {/* Keep the document splash outside the provider's lazy navigation shell. */}
+        {intro&&<StoreIntro logo={logo}/>}
         <TwilightProvider
           translations={themeTranslations}
           layout={ThemeLayout}

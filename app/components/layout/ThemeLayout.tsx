@@ -1,5 +1,5 @@
 import { GachifyHeader } from '../gachify/Header';
-import { StoreIntro } from '../gachify/StoreIntro';
+
 import { SallaSearchCore as SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { BackToTop } from '../gachify/BackToTop';
 import { lazy, Suspense, useEffect } from 'react';
@@ -144,7 +144,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
 
   return (
     <>
-      {theme?.settings?.gachify_intro!==false&&<StoreIntro />}
+
       <div
         className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
         suppressHydrationWarning

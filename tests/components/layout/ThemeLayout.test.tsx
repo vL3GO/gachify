@@ -19,20 +19,6 @@ vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
   useTwilight: () => ({ theme, store: {} }),
 }));
 
-describe('store opening intro',()=>{
-  afterEach(()=>{theme.settings={};cleanup();});
-  it('renders the merchant logo in the server HTML without blocking page content',()=>{
-    theme.settings={gachify_logo:'https://example.com/store-logo.webp'};
-    const html=renderToString(<ThemeLayout>Store content</ThemeLayout>);
-    expect(html).toContain('class="gf-store-intro" aria-hidden="true"');
-    expect(html).toContain('src="https://example.com/store-logo.webp"');
-    expect(html).toContain('Store content');
-  });
-  it('lets the merchant turn the opening intro off',()=>{
-    theme.settings={gachify_intro:false};
-    expect(renderToString(<ThemeLayout>Store content</ThemeLayout>)).not.toContain('class="gf-store-intro"');
-  });
-});
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
 }));

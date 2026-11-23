@@ -171,4 +171,4 @@ declare module '@tanstack/react-router' {
   }
 }
 
-registerHomeComponentConfig(Object.fromEntries(Object.keys(GachifyBlocks).map(key=>[key,{className:`gf-editor-block gf-editor-${key.replace('gachify-','')}`,renderOnMount:true,height:'0px'}])));
+registerHomeComponentConfig(Object.fromEntries(Object.keys(GachifyBlocks).map(key=>[key,{className:`gf-editor-block gf-editor-${key.replace('gachify-','')}`,renderOnMount:true,height:'0px',placeholder:null}])));
