@@ -1,0 +1,34 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {QuickTopup} from '../../../app/components/gachify/QuickTopup';
+const api=vi.hoisted(()=>({list:vi.fn(),find:vi.fn()}));
+vi.mock('@salla.sa/twilight-theme-engine/providers',()=>({useTwilight:()=>({theme:{settings:{}}})}));
+vi.mock('@salla.sa/twilight-theme-engine/api/product',()=>({product:api,parseNextPageToken:()=>({})}));
+vi.mock('@salla.sa/twilight-theme-engine/common',()=>({Link:({children,href,...props}:any)=><a href={href} {...props}>{children}</a>}));
+vi.mock('@salla.sa/twilight-components-react/product-options',()=>({SallaProductOptionsCore:()=>null}));
+vi.mock('../../../app/components/gachify/PackageCard',()=>({PackageCard:({product,onSelect}:any)=><button type="button" className="gq-pack" onClick={onSelect}>{product.name}</button>}));
+vi.mock('../../../app/components/gachify/GameAccountFields',()=>({gameAccountOptions:()=>({other:[]}),GameAccountFields:()=>null}));
+vi.mock('../../../app/components/gachify/AccountVerification',()=>({AccountVerification:({onVerified,onContinue}:any)=><><button type="button" onClick={()=>onVerified({username:'Player',uid:'701389235',server:'Europe',verifiedAt:Date.now()})}>تحقق من الحساب</button><button type="button" onClick={onContinue}>متابعة الشراء ←</button></>}));
+afterEach(()=>{cleanup();vi.clearAllMocks();});
+
+it('keeps game, method, package and account stages with a working back control',async()=>{
+  const product={id:1,name:'60 جينيسيس كريستال',price:5.5,options:[{id:10,name:'UID'}]};
+  api.list.mockResolvedValue({items:[product],next:null});api.find.mockResolvedValue(product);
+  const {container}=render(<QuickTopup/>);
+  fireEvent.click(screen.getByRole('button',{name:'Genshin Impact',exact:true}));
+  expect(container.querySelectorAll('.gq-method-choice')).toHaveLength(2);
+  fireEvent.click(screen.getByRole('button',{name:'← رجوع'}));
+  expect(screen.getByRole('button',{name:'Genshin Impact',exact:true})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Genshin Impact',exact:true}));
+  fireEvent.click(screen.getByRole('button',{name:'عادي',exact:true}));
+  fireEvent.click(await screen.findByRole('button',{name:product.name}));
+  await waitFor(()=>expect(screen.getByText('بيانات حساب اللعبة')).toBeTruthy());
+  expect(screen.queryByRole('button',{name:'الشراء الآن'})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'تحقق من الحساب'}));
+  fireEvent.click(screen.getByRole('button',{name:'متابعة الشراء ←'}));
+  expect(screen.getByRole('button',{name:'الشراء الآن'})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'تعديل بيانات الحساب'}));
+  expect(screen.queryByRole('button',{name:'الشراء الآن'})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'← رجوع'}));
+  expect(screen.getByRole('searchbox',{name:'البحث عن باقة'})).toBeTruthy();
+});

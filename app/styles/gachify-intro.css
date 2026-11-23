@@ -1,7 +1,7 @@
 html,body.gachify-revamp{background-color:#001114}
 /* Match the original store's circular splash; CSS also exits without JavaScript. */
-.gf-store-intro{position:fixed;top:50%;left:50%;width:140vmax;height:140vmax;border-radius:50%;z-index:999999;pointer-events:none;background:#ffffff71;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(20px);transform-origin:0 0;transform:scale(0) translate(-50%,-50%);animation:gf-intro-reveal 1.5s ease}
-.gf-store-intro-mark{position:absolute;inset:0;display:grid;place-items:center;transform:scale(0);animation:gf-intro-logo 1.5s ease}
+.gf-store-intro{position:fixed;top:50%;left:50%;width:140vmax;height:140vmax;border-radius:50%;z-index:999999;pointer-events:none;background:#ffffff71;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(20px);transform-origin:0 0;transform:scale(0) translate(-50%,-50%);animation:gf-intro-reveal 1.5s ease;animation-delay:var(--gf-intro-delay,0ms)}
+.gf-store-intro-mark{position:absolute;inset:0;display:grid;place-items:center;transform:scale(0);animation:gf-intro-logo 1.5s ease;animation-delay:var(--gf-intro-delay,0ms)}
 .gf-store-intro-logo{display:block;width:8rem;height:auto;object-fit:contain}
 @keyframes gf-intro-logo{0%,100%{transform:scale(0)}25%,50%,75%{transform:scale(1.8)}}
 @keyframes gf-intro-reveal{0%,18%,80%{transform:scale(1) translate(-50%,-50%)}100%{transform:scale(0) translate(-50%,-50%)}}

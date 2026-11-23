@@ -1,0 +1,34 @@
+/* Quick top-up owns its compact controls; catalog product cards keep their own layout. */
+.gf-quick-topup .gq-method-choice{min-height:88px;padding:0;border:1px solid #21616a;border-radius:14px;background:linear-gradient(135deg,#0b2c33,#061c22);color:#e5f8fa;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.gf-quick-topup .gq-method-choice:is(:hover,:focus-visible){border-color:#4de6d8ad;background:#103c43;box-shadow:0 8px 20px #00b8b024,inset 0 1px #e6fffc14}
+.gf-quick-topup .gq-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;flex-shrink:0}
+.gf-quick-topup .gq-back{width:fit-content;min-height:29px;margin:0;padding:5px 10px;border:1px solid #24616b;border-radius:8px;background:#062b33;color:#cfe5e5;font-size:11px;line-height:1.6;white-space:nowrap}
+.gf-quick-topup .gq-account-pack{flex:0 1 55%;padding:4px 7px;border:1px solid #24616b;border-radius:8px;font-size:10px;min-height:34px}
+.gf-quick-topup .gq-stage{flex:1 1 auto;min-height:0;overflow-y:auto}
+.gf-quick-topup .gq-stage[hidden]{display:none}
+.gf-quick-topup .gq-label{display:block;margin:0 0 5px;color:#9dc5cc;font-size:11px;line-height:1.6}
+.gf-quick-topup input.gq-search{width:100%;height:32px;margin:0 0 5px;padding:5px 9px;border:1px solid #215b69;border-radius:9px;background:#02171e;color:#e5f8fa;font:inherit;font-size:12px;line-height:1.6}
+.gf-quick-topup .gq-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:none;overflow:visible;padding:3px}
+.gf-quick-topup .gq-pack{display:grid;grid-template-columns:27px minmax(0,1fr);grid-template-rows:28px 1fr;gap:3px 5px;align-items:center;min-width:0;min-height:64px;height:64px;padding:8px 6px;border:1px solid #6fd3ce2e;border-radius:10px;background:linear-gradient(130deg,#00b8b00e,transparent);color:#fff;font-weight:400;text-align:start;overflow:visible}
+.gf-quick-topup .gq-pack[aria-pressed=true]{border-color:#4bddd0;background:#0a3337;box-shadow:inset 0 0 0 1px #4bddd0}
+.gf-quick-topup .gq-pack-art{grid-row:1/3;width:27px;height:30px;margin:0}
+.gf-quick-topup .gq-pack-image{width:100%;height:100%;object-fit:contain}
+.gf-quick-topup .gq-pack-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;grid-column:2;max-height:28px;margin:0;overflow:hidden;font-size:10px;font-weight:400;line-height:14px;text-align:start}
+.gf-quick-topup .gq-pack-prices{grid-column:2;justify-content:flex-start;gap:5px;line-height:1.3;white-space:nowrap}
+.gf-quick-topup .gq-price-before{font-size:9px;color:#7b9299}
+.gf-quick-topup .gq-price-after{font-size:12px;color:#ff4d5a}
+.gf-quick-topup .gq-account-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.gf-quick-topup .gq-account-title h4{font-size:15px;font-weight:700;margin:0}
+.gf-quick-topup .gq-account-title>span{font-size:10px;color:#9dc5cc}
+@media(max-width:900px){.gf-quick-topup .gq-stage{overflow:visible;flex:none}.gf-quick-topup .gq-packs{grid-template-columns:repeat(2,minmax(0,1fr))}.gf-quick-topup .gq-method-choice{min-height:76px}}
+.gf-quick-topup .gq-account-title{gap:10px;margin:0}
+.gf-quick-topup .gq-account-title h4{font-size:13px;font-weight:600;line-height:1.6}
+.gf-quick-topup .gq-account-entry{display:grid;gap:6px 10px}
+.gf-quick-topup [hidden]{display:none!important}
+.gf-quick-topup .gq-check{min-height:36px;width:calc(50% - 5px);padding:5px 8px;background:#e3ba64;border:1px solid #f0d28e;border-radius:9px;color:#172a2d;font-size:11px;font-weight:800;line-height:1.6}
+.gf-quick-topup .gf-account-continue,.gf-quick-topup .gq-buy{border:1px solid #40ded1;border-radius:10px;background:#40ded1;color:#062226;font-size:12px;padding:9px;font-weight:700}
+.gf-quick-topup .gq-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.gf-quick-topup .gq-total{display:flex;justify-content:space-between;align-items:center;flex:1 0 100%;font-size:12px}
+.gf-quick-topup .gq-add{border:0;border-radius:10px;background:#00b8b0;color:#062226;font-size:12px;font-weight:800;padding:9px 12px}
+.gf-quick-topup .gq-edit{display:block;margin:12px auto 0;border:0;background:transparent;color:#cfe5e5;font-size:11px;padding:0}
+.gf-quick-topup .gq-summary{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin:0 0 10px;background:#092930;border:1px solid #1d4850;border-radius:10px}

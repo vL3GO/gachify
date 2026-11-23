@@ -46,6 +46,8 @@ function RootComponent() {
   const settings=ctx.settings?.theme?.settings;
   const intro=settings?.gachify_intro!==false;
   const logo=typeof settings?.gachify_logo==='string'?settings.gachify_logo:DEFAULT_INTRO_LOGO;
+  const fontUrl=ctx.settings?.theme?.font?.url||ctx.settings?.theme?.font?.path;
+  const fontStylesheet=fontUrl?.replace('/pingarlt.css/fonts/pingarlt.css','/pingarlt.css');
   return (
     <html lang={ctx.locale} dir={ctx.dir} suppressHydrationWarning>
       <head>
@@ -53,6 +55,7 @@ function RootComponent() {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <style>{introCss}</style>
+        {fontStylesheet&&fontStylesheet!==fontUrl&&<link rel="stylesheet" href={fontStylesheet}/>}
         {intro&&<link rel="preload" as="image" href={logo} fetchPriority="high"/>}
         {/* Home and product paint from inline critical CSS; `bootClient` adds the full sheet once
             their first screen has painted. Other routes: the full sheet blocks, as before. */}

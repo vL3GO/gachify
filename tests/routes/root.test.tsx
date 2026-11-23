@@ -19,7 +19,7 @@ vi.mock('@salla.sa/twilight-theme-engine', () => ({
 }));
 vi.mock('@salla.sa/twilight-theme-engine/tanstack', () => ({
   createTwilightRootRoute: () => (options: object) => ({ options: { beforeLoad: () => undefined, ...options } }),
-  getTwilightContext: () => ({ locale: 'ar', dir: 'rtl',routeId:rendered.routeId,settings:{theme:{settings:rendered.settings}} }),
+  getTwilightContext: () => ({ locale: 'ar', dir: 'rtl',routeId:rendered.routeId,settings:{theme:{settings:rendered.settings,font:{url:'https://cdn.salla.network/fonts/pingarlt.css/fonts/pingarlt.css?v=2.0.5'}}} }),
   updateTwilightContext: vi.fn(),
   ThemeStylesheet: (props: ThemeStylesheetProps) => {
     rendered.stylesheet = props;
@@ -57,6 +57,7 @@ describe('root head', () => {
     expect(html).toContain('<body class="gachify-revamp theme-gachify"');
     expect(html).toContain('<link rel="stylesheet" href="/gachify.css"');
     expect(html.indexOf('/gachify.css')).toBeLessThan(html.indexOf('<body'));
+    expect(html).toContain('href="https://cdn.salla.network/fonts/pingarlt.css?v=2.0.5"');
   });
   it('paints the home and product pages from their own critical CSS', async () => {
     const { Route } = await import('../../app/routes/__root');
