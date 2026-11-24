@@ -37,7 +37,7 @@
 .gachify-game-account-fields .gf-saved-account-message:empty{display:none}
 #main-content :is(.gf-game-product,.gf-game-category) .gachify-account-verification{margin:0}
 #main-content :is(.gf-game-product,.gf-game-category) .gq-check{min-height:40px;margin:0;padding:10px;background:linear-gradient(#125c65,#0c424d);border-color:#2d6570;border-radius:10px;font-size:12px}
-#main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar{position:static;inset:auto;padding:12px 0 0;margin:0;background:transparent!important;border:0;box-shadow:none}
+html body.theme-gachify #main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar{position:static;inset:auto;padding:12px 0 0;margin:0;background:transparent!important;border:0;box-shadow:none}
 #main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__quantity{margin:0 0 6px;background:none}
 #main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__btn{margin:0}
 
@@ -172,3 +172,5 @@ html body.theme-gachify.gachify-revamp form.product-form .s-add-product-button-m
  background:transparent!important;
  color:#edfbfc!important;
 }
+
+.gf-catalog-pending{width:calc(100% - 80px);max-width:1240px;min-height:180px;margin:24px auto 40px;display:grid;place-items:center;color:#8eb2ba;font-size:13px}
