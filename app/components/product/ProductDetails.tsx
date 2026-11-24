@@ -288,6 +288,7 @@ export function ProductDescription({ product, gameLayout=false }: { product: Pro
           ref={articleRef}
           className="article article--main relative leading-8 overflow-hidden transition-[max-height] duration-300 py-4 focus:outline-none"
           id="more-content"
+          data-gachify-collapsed={gameLayout&&readMore.needed&&!isExpanded?'true':undefined}
           tabIndex={-1}
           style={{ maxHeight: isExpanded||(gameLayout&&!readMore.needed) ? 'none' : gameLayout?`${readMore.height}px`:'5.25rem' }}
           onClick={playVideo}

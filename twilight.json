@@ -480,14 +480,6 @@
             "selected": false
         },
         {
-            "id": "gachify_announcement",
-            "type": "string",
-            "format": "text",
-            "label": "نص شريط الإعلان",
-            "value": "كاش باك 1% على جميع الطلبات وخصم على السلة بمناسبة الإفتتاح!",
-            "required": false
-        },
-        {
             "id": "gachify_pity_url",
             "type": "string",
             "format": "text",

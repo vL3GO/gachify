@@ -152,3 +152,7 @@ html body.theme-gachify .gf-package-card .gf-card-buy{gap:6px;height:44px!import
 @media(max-width:600px){html body.theme-gachify .gf-package-card .gf-card-buy{height:38px!important;min-height:38px!important;font-size:12px}}
 
 .gr-search-result[data-payment="tamara"]{position:relative;padding-top:30px}.gr-search-tamara-ribbon{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;width:64px;height:24px;padding:3px 6px;border-radius:0 0 8px 0;background:#e9d9e9;pointer-events:none}.gr-search-tamara-ribbon img{width:52px!important;height:17px!important;max-width:52px!important;object-fit:contain!important;border:0!important;border-radius:3px!important;margin:0!important}
+
+.gr-product-description #more-content{transition:max-height .38s ease}
+.gr-product-description #more-content[data-gachify-collapsed="true"]{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.5rem),transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.5rem),transparent 100%)}
+@media(prefers-reduced-motion:reduce){.gr-product-description #more-content{transition:none}}
