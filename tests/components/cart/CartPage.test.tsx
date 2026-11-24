@@ -125,8 +125,8 @@ describe('CartPage', () => {
       (window as unknown as { salla: { onReady: () => Promise<void> } }).salla.onReady = () =>
         sdkReady;
 
-      const { getByTestId, container } = renderPage();
-      expect(getByTestId('skeleton')).toBeTruthy();
+      const { getByRole, container } = renderPage();
+      expect(getByRole('status').textContent).toBe('جاري تحميل السلة…');
       expect(getCurrentCartId).not.toHaveBeenCalled();
 
       ready();

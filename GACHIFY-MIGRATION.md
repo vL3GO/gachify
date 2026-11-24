@@ -37,3 +37,5 @@ The shipped style entry points no longer import the starter `app.scss` or the co
 Salla engine providers, SDK calls, HookSlots, official web components, routing and merchant settings remain intact. The vendored Swiper stylesheet supplies the structural slider behavior used by Salla widgets. No CSS or script is fetched from the Aali theme. Existing validation, price, option-ID, account and cart logic is preserved rather than replaced with static UI.
 
 Visual acceptance must be performed on the hosted demo; functional tests do not establish complete pixel parity. The demo catalog differs from the live store.
+
+The native rewrite also replaces product/cart loading shells with the same accessible theme pending state. The wish-history import screen now has React-owned game selection, a three-step guide, file import, manual account creation, and game-scoped saved accounts. New account creation validates UID length and preserves other games' data; import/export and guarantee calculations retain their existing storage compatibility. The old source theme is not executed.

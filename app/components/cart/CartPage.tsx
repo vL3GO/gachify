@@ -7,7 +7,7 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { Breadcrumb, NoContent } from '@salla.sa/twilight-theme-engine/common';
 import { CartSummary, SeoCartWidget } from '@salla.sa/twilight-theme-engine/cart';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
-import { CartSkeleton } from '@salla.sa/twilight-theme-engine/skeleton';
+import { PagePending } from '../common/PagePending';
 import { loyalty } from '@salla.sa/twilight-theme-engine/api/loyalty';
 import { cart } from '@salla.sa/twilight-theme-engine/api/cart';
 import type { CartPageProps } from '@salla.sa/twilight-theme-engine/routes/cart';
@@ -103,7 +103,7 @@ function CartPageContent({ page }: CartPageProps) {
   }
 
   if (!noCart && (cartId == null || cartData === undefined)) {
-    return <CartSkeleton />;
+    return <PagePending label="جاري تحميل السلة…" />;
   }
 
   // No cart: it was already turned into an order, shown empty like Twig.

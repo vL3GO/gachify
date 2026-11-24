@@ -38,3 +38,35 @@ it('keeps the existing record when storage rejects a new import',async()=>{
   expect(localStorage.getItem(key)).toBe(before);
   expect(screen.queryByText('أداة أخرى')).toBeNull();
 });
+
+it('keeps the guided import steps native and resets them when the game changes',()=>{
+ render(<GachifyPity/>);
+ fireEvent.click(screen.getByRole('button',{name:'التالي: استخراج الرابط ←'}));
+ expect(screen.getByRole('button',{name:'نسخ أمر استخراج الرابط'})).toBeTruthy();
+ fireEvent.click(screen.getByRole('button',{name:'Honkai: Star Rail',exact:true}));
+ expect(screen.getByRole('heading',{name:'01افتح سجل اللعبة'})).toBeTruthy();
+ fireEvent.click(screen.getByRole('button',{name:'3 · استورد السحبات'}));
+ expect(screen.getByRole('button',{name:'استيراد من الرابط'}).hasAttribute('disabled')).toBe(true);
+});
+
+it('validates and saves a manually added account without fabricating wish history',()=>{
+ render(<GachifyPity/>);
+ fireEvent.click(screen.getByRole('button',{name:'+ إضافة حساب'}));
+ expect(screen.getByText('أدخل UID صحيحًا من 9 أو 10 أرقام.')).toBeTruthy();
+ expect(localStorage.getItem(key)).toBeNull();
+ fireEvent.change(screen.getByLabelText('UID للملفات التي لا تتضمن الحساب'),{target:{value:'123456789'}});
+ fireEvent.click(screen.getByRole('button',{name:'+ إضافة حساب'}));
+ const account=JSON.parse(localStorage.getItem(key)!).accounts[0];
+ expect(account.uid).toBe('123456789');expect(account.list).toEqual([]);
+});
+
+it('keeps game selection and saved-account data aligned without deleting other games',async()=>{
+ const {container}=render(<GachifyPity/>);
+ fireEvent.change(container.querySelector('input[type=file]')!,{target:{files:[file(data)]}});
+ await waitFor(()=>expect(screen.getByText('أداة تجربة')).toBeTruthy());
+ fireEvent.click(screen.getByRole('button',{name:'Honkai: Star Rail',exact:true}));
+ expect(screen.queryByText('أداة تجربة')).toBeNull();
+ expect(JSON.parse(localStorage.getItem(key)!).accounts).toHaveLength(1);
+ fireEvent.click(screen.getByRole('button',{name:'Genshin Impact',exact:true}));
+ expect(screen.getByText('أداة تجربة')).toBeTruthy();
+});
