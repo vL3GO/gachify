@@ -1,7 +1,7 @@
 {
-  "name": "@salla.sa/theme-raed",
+  "name": "gachify-react-theme",
   "version": "1.0.57",
-  "description": "Raed — Salla React storefront theme starter: a TanStack Start (workerd SSR) storefront powered by @salla.sa/twilight-theme-engine",
+  "description": "Gachify independent React storefront with theme-owned presentation and Salla commerce integration",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
@@ -54,3 +54,4 @@
     "tag": "latest"
   }
 }
+

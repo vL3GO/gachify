@@ -27,3 +27,13 @@ This is a migration candidate for demo review, not a claim that every screen has
 The home route now delegates to the engine's Home.Component. Gachify home content is registered as nine native editor blocks in twilight.json; absent blocks do not render their features. Blocks accept store category/product pickers through data. The header/footer/category presentation use theme-wide settings. CategoryIntro no longer mounts QuickTopup. Local twilight.preview.json is only a demo fixture and is not published.
 
 With engine 1.0.179, Salla's settings endpoint accepts the theme version but returns HTTP 417 when the draft name is also sent. The root bootstrap therefore omits the draft only while loading server settings, then restores it before the page loads the merchant's placed blocks. SSR stays enabled; installed stores without a draft keep the engine's normal behavior. The category intro and category links controls are boolean switches, not category pickers.
+
+## Native presentation rewrite (2026-11-24)
+
+The shipped style entry points no longer import the starter `app.scss` or the copied original storefront stylesheet. `gachify-original.css` and the accumulated `gachify-native.css` overrides have been removed. The source reference copy lives outside the theme checkout and is not deployed.
+
+`gachify-foundation.css` owns tokens, forms, accessibility and Salla control surfaces. `gachify-design.css` owns the React header, editable home layout, character banners, package cards, game navigation, search, footer, wish-history presentation and global effects. Game page and quick-top-up styles remain separate theme-owned modules. Product cards now use their own minimal markup rather than the old theme's product-block wrappers; the home package section no longer uses the Aali class namespace.
+
+Salla engine providers, SDK calls, HookSlots, official web components, routing and merchant settings remain intact. The vendored Swiper stylesheet supplies the structural slider behavior used by Salla widgets. No CSS or script is fetched from the Aali theme. Existing validation, price, option-ID, account and cart logic is preserved rather than replaced with static UI.
+
+Visual acceptance must be performed on the hosted demo; functional tests do not establish complete pixel parity. The demo catalog differs from the live store.

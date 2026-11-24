@@ -1,4 +1,4 @@
-@import "./gachify-original.css";
-@import "./gachify-native.css";
-@import "/app/styles/gachify-pages.css";
+@import "./gachify-foundation.css";
+@import "./gachify-design.css";
+@import "./gachify-pages.css";
 @import "./gachify-quick-topup.css";
