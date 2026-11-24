@@ -14,7 +14,10 @@ export function hydrate(): void {
       document,
       <StrictMode>
         <StartClient />
-      </StrictMode>
+      </StrictMode>,
+      { onRecoverableError(error, info) {
+        console.error('[Gachify hydration]', error, info.componentStack);
+      } }
     );
   });
 }
