@@ -52,7 +52,7 @@ describe('root head', () => {
     try{
       await act(async()=>{root=hydrateRoot(dom.window.document,<Shell/>,{onRecoverableError:recover});});
       expect(recover).not.toHaveBeenCalled();
-      expect(dom.window.document.querySelectorAll('style[data-href="gachify-intro"]')).toHaveLength(1);
+      expect(dom.window.document.querySelectorAll('style[data-href~="gachify-intro"]')).toHaveLength(1);
     }finally{await act(async()=>root?.unmount());vi.unstubAllGlobals();dom.window.close();rendered.settings={};}
   });
   it('renders one original-color intro outside the provider and preloads its logo',async()=>{

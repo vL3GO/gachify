@@ -4,8 +4,8 @@ import { Link, CurrencySymbol } from '@salla.sa/twilight-theme-engine/common';
 import { productImage, type GameKey } from '../../lib/gachify';
 import { PRODUCT_IMAGE_PLACEHOLDER } from '../../lib/productImage';
 
-export function PackageCard({ product, game, selected, onSelect }: {product: Product; game?: GameKey; selected?: boolean; onSelect?: () => void}) {
-  const reveal=useContentReveal<HTMLElement>();
+export function PackageCard({ product, game, selected, onSelect, revealIndex=0 }: {product: Product; game?: GameKey; selected?: boolean; onSelect?: () => void;revealIndex?:number}) {
+  const reveal=useContentReveal<HTMLElement>(revealIndex);
   const price = Number(product.is_on_sale ? product.sale_price ?? product.price : product.price);
   const regular = Number(product.regular_price);
   const title=product.name.split('|')[0].trim();
