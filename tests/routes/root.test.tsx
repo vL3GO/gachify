@@ -34,7 +34,7 @@ vi.mock('virtual:twilight/theme-translations', () => ({ default: {} }));
 vi.mock('virtual:twilight/schema', () => ({ default: {} }));
 vi.mock('../../app/components/layout/ThemeLayout', () => ({ ThemeLayout: () => null }));
 vi.mock('../../app/styles/app.css?url', () => ({ default: '/app.css' }));
-vi.mock('../../app/styles/gachify-skin.css?url', () => ({ default: '/gachify.css' }));
+vi.mock('../../app/styles/gachify-skin.css?inline', () => ({ default: '.gachify-revamp{background:#001114}' }));
 vi.mock('../../app/styles/critical.scss?inline', () => ({ default: '.home{color:red}' }));
 vi.mock('../../app/styles/critical-product.scss?inline', () => ({ default: '.pdp{color:blue}' }));
 
@@ -53,6 +53,7 @@ describe('root head', () => {
       await act(async()=>{root=hydrateRoot(dom.window.document,<Shell/>,{onRecoverableError:recover});});
       expect(recover).not.toHaveBeenCalled();
       expect(dom.window.document.querySelectorAll('style[data-href~="gachify-intro"]')).toHaveLength(1);
+      expect(dom.window.document.querySelectorAll('style[data-href~="gachify-skin"]')).toHaveLength(1);
     }finally{await act(async()=>root?.unmount());vi.unstubAllGlobals();dom.window.close();rendered.settings={};}
   });
   it('renders one original-color intro outside the provider and preloads its logo',async()=>{
@@ -69,13 +70,14 @@ describe('root head', () => {
     rendered.settings={};
 
   });
-  it('renders the theme identity and blocking theme stylesheet before JavaScript runs',async()=>{
+  it('includes the native design in the initial HTML without another stylesheet request',async()=>{
     const {Route}=await import('../../app/routes/__root');
     const Shell=(Route as unknown as {options:{shellComponent:ComponentType}}).options.shellComponent;
     const html=renderToString(<Shell/>);
     expect(html).toContain('<body class="gachify-revamp theme-gachify"');
-    expect(html).toContain('<link rel="stylesheet" href="/gachify.css"');
-    expect(html.indexOf('/gachify.css')).toBeLessThan(html.indexOf('<body'));
+    expect(html).toContain('.gachify-revamp{background:#001114}');
+    expect(html.indexOf('.gachify-revamp{background:#001114}')).toBeLessThan(html.indexOf('<body'));
+    expect(html).not.toContain('href="/gachify.css"');
     expect(html).toContain('href="https://cdn.salla.network/fonts/pingarlt.css?v=2.0.5"');
   });
   it('paints the home and product pages from their own critical CSS', async () => {

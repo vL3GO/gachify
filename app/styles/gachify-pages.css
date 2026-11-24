@@ -145,3 +145,30 @@
 #main-content .gf-game-product .sticky-product-bar salla-quantity-input{margin:0!important}
 #main-content .gf-game-product .sticky-product-bar .s-add-product-button-main{gap:8px}
 #main-content .gf-game-product .sticky-product-bar :is(.s-button-element,.s-fast-checkout-button){border-radius:12px!important;min-height:44px!important}
+
+/* The checkout button lives in a shadow root; size its host, not a global button selector. */
+html body.theme-gachify.gachify-revamp form.product-form .s-add-product-button-main > salla-mini-checkout-widget.s-add-product-button-mini-checkout {
+ --salla-fast-checkout-button-height:44px;
+ --salla-fast-checkout-button-width:100%;
+ --salla-fast-checkout-button-border-radius:12px;
+ --color-primary:#0b5259;
+ --color-primary-reverse:#edfbfc;
+ height:44px!important;
+ min-height:44px!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:12px!important;
+ background:#0b5259!important;
+}
+html body.theme-gachify.gachify-revamp form.product-form .s-add-product-button-main > salla-mini-checkout-widget.s-add-product-button-mini-checkout > .s-add-product-button-mini-checkout-content {
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ color:#edfbfc!important;
+}

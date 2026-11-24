@@ -15,7 +15,7 @@ import { ThemeLayout } from '../components/layout/ThemeLayout';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../lib/routeIds';
 import { withVersionSettings } from '../lib/versionSettings';
 import appCssUrl from '../styles/app.css?url';
-import gachifyCssUrl from '../styles/gachify-skin.css?url';
+import gachifyCss from '../styles/gachify-skin.css?inline';
 import introCss from '../styles/gachify-intro.css?inline';
 import homeCriticalCss from '../styles/critical.scss?inline';
 import productCriticalCss from '../styles/critical-product.scss?inline';
@@ -61,7 +61,7 @@ function RootComponent() {
         {/* Home and product paint from inline critical CSS; `bootClient` adds the full sheet once
             their first screen has painted. Other routes: the full sheet blocks, as before. */}
         <ThemeStylesheet href={appCssUrl} critical={CRITICAL_CSS} />
-        <link rel="stylesheet" href={gachifyCssUrl} />
+        <style href="gachify-skin" precedence="gachify">{import.meta.env.SSR ? gachifyCss : ''}</style>
         <ThemeHeadContent />
       </head>
       <body className="gachify-revamp theme-gachify" style={{'--gf-store-background':background} as CSSProperties} suppressHydrationWarning>

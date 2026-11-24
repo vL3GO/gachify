@@ -156,3 +156,8 @@ html body.theme-gachify .gf-package-card .gf-card-buy{gap:6px;height:44px!import
 .gr-product-description #more-content{transition:max-height .38s ease}
 .gr-product-description #more-content[data-gachify-collapsed="true"]{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.5rem),transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 1.5rem),transparent 100%)}
 @media(prefers-reduced-motion:reduce){.gr-product-description #more-content{transition:none}}
+
+/* Keep Salla's loading placeholders in the same palette as the rendered cards. */
+body.gachify-revamp .s-skeleton-pulse{background:#174047!important}
+body.gachify-revamp .s-product-card:has(.s-skeleton-pulse){background:#08252b!important;border-color:#23515a!important}
+body.gachify-revamp :is(.s-product-card-image,.s-skeleton-wrapper):has(.s-skeleton-pulse){background:transparent!important}
