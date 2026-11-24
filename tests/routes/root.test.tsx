@@ -3,7 +3,9 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import type { ComponentType } from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToString, renderToReadableStream } from 'react-dom/server';
+import { act } from 'react';
+import { JSDOM } from 'jsdom';
 import type { ThemeStylesheetProps } from '@salla.sa/twilight-theme-engine/tanstack';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../app/lib/routeIds';
 
@@ -17,6 +19,7 @@ vi.mock('@tanstack/react-router-devtools', () => ({ TanStackRouterDevtools: () =
 vi.mock('@salla.sa/twilight-theme-engine', () => ({
   TwilightProvider: ({ children }: { children?: unknown }) => <div data-provider="true">{children as React.ReactNode}</div>,
 }));
+vi.mock('@salla.sa/twilight-theme-engine/dev',()=>({DevSettingsWidget:()=>null}));
 vi.mock('@salla.sa/twilight-theme-engine/tanstack', () => ({
   createTwilightRootRoute: () => (options: object) => ({ options: { beforeLoad: () => undefined, ...options } }),
   getTwilightContext: () => ({ locale: 'ar', dir: 'rtl',routeId:rendered.routeId,settings:{theme:{settings:rendered.settings,font:{url:'https://cdn.salla.network/fonts/pingarlt.css/fonts/pingarlt.css?v=2.0.5'}}} }),
@@ -36,6 +39,22 @@ vi.mock('../../app/styles/critical.scss?inline', () => ({ default: '.home{color:
 vi.mock('../../app/styles/critical-product.scss?inline', () => ({ default: '.pdp{color:blue}' }));
 
 describe('root head', () => {
+  it('adopts the intro stylesheet when Salla inserts critical/loading styles before it',async()=>{
+    const {Route}=await import('../../app/routes/__root');
+    const Shell=(Route as unknown as {options:{shellComponent:ComponentType}}).options.shellComponent;
+    rendered.settings={gachify_intro:false};
+    const stream=await renderToReadableStream(<Shell/>);await stream.allReady;
+    const html=(await new Response(stream).text()).replace('<head>','<head><style data-precedence="critical" data-href="salla-critical-css">body{color:red}</style><style data-precedence="default" data-href="twilight-loading">.loading-overlay{display:none}</style>');
+    const dom=new JSDOM(html,{url:'https://preview.salla.design',runScripts:'outside-only'});
+    vi.stubGlobal('window',dom.window);vi.stubGlobal('document',dom.window.document);vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT',true);
+    const {hydrateRoot}=await import('react-dom/client');const recover=vi.fn();
+    let root:ReturnType<typeof hydrateRoot>|undefined;
+    try{
+      await act(async()=>{root=hydrateRoot(dom.window.document,<Shell/>,{onRecoverableError:recover});});
+      expect(recover).not.toHaveBeenCalled();
+      expect(dom.window.document.querySelectorAll('style[data-href="gachify-intro"]')).toHaveLength(1);
+    }finally{await act(async()=>root?.unmount());vi.unstubAllGlobals();dom.window.close();rendered.settings={};}
+  });
   it('renders one original-color intro outside the provider and preloads its logo',async()=>{
     rendered.settings={gachify_logo:'https://example.com/logo.webp'};
     const {Route}=await import('../../app/routes/__root');

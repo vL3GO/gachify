@@ -1,3 +1,4 @@
+import { renderToString } from 'react-dom/server';
 import {afterEach,expect,it,vi} from 'vitest';
 import {act,cleanup,render,screen} from '@testing-library/react';
 import {GameProductTitle} from '../../../app/components/gachify/GameProductTitle';
@@ -12,4 +13,10 @@ it('fits a long title and restores its maximum when the viewport grows',()=>{
   expect(screen.getByRole('heading').style.fontSize).toBe('14px');
   width=900;act(()=>resize());
   expect(screen.getByRole('heading').style.fontSize).toBe('28px');
+});
+
+it('adds the original shipping prefix once, including titles with direction marks',()=>{
+ expect(renderToString(<GameProductTitle title="60 كريستال"/>)).toContain('شحن 60 كريستال');
+ const root=document.createElement('div');root.innerHTML=renderToString(<GameProductTitle title={'\u200fشحن 60 كريستال'}/>);
+ expect(root.querySelector('h1')?.textContent).toBe('\u200fشحن 60 كريستال');
 });

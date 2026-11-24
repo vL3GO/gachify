@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState, type MouseEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { HookName } from '@salla.sa/twilight-theme-engine/types/hooks';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
@@ -250,6 +250,20 @@ export function ProductDescription({ product, gameLayout=false }: { product: Pro
   const articleRef = useRef<HTMLElement>(null);
   // YouTube videos the shopper pressed play on; the rest stay thumbnails.
   const [playingVideos, setPlayingVideos] = useState<ReadonlySet<number>>(() => new Set());
+  const [readMore,setReadMore]=useState({height:157,needed:true});
+  useEffect(()=>{
+    if(!gameLayout||!articleRef.current)return;
+    const article=articleRef.current;
+    const measure=()=>{
+      const line=parseFloat(getComputedStyle(article.parentElement!).lineHeight)||26;
+      const height=Math.ceil(3*line+32),needed=article.scrollHeight>height+24;
+      setReadMore(current=>current.height===height&&current.needed===needed?current:{height,needed});
+    };
+    measure();const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(measure);
+    observer?.observe(article);
+    return()=>observer?.disconnect();
+  },[gameLayout,product.description]);
+
 
   if (!product.description) return null;
 
@@ -275,26 +289,26 @@ export function ProductDescription({ product, gameLayout=false }: { product: Pro
           className="article article--main relative leading-8 overflow-hidden transition-[max-height] duration-300 py-4 focus:outline-none"
           id="more-content"
           tabIndex={-1}
-          style={{ maxHeight: isExpanded ? 'none' : gameLayout?'157px':'5.25rem' }}
+          style={{ maxHeight: isExpanded||(gameLayout&&!readMore.needed) ? 'none' : gameLayout?`${readMore.height}px`:'5.25rem' }}
           onClick={playVideo}
           dangerouslySetInnerHTML={{ __html: description }}
         />
         {/* Fades out once used, so it is also `inert`; focus moves to the text it revealed
             rather than dropping to the top of the page. */}
-        <button
+        {(!gameLayout||readMore.needed)&&<button
           type="button"
           id="btn-show-more"
           aria-expanded={isExpanded}
           aria-controls="more-content"
           inert={isExpanded&&!gameLayout}
-          className={`link--primary inline-block mt-2 cursor-pointer bg-transparent border-0 p-0 ${isExpanded&&!gameLayout ? 'is-expanded' : ''}`}
+          className={`link--primary inline-block mt-2 cursor-pointer bg-transparent border-0 p-0 ${gameLayout?'gachify-description-toggle':''} ${isExpanded&&!gameLayout ? 'is-expanded' : ''}`}
           onClick={() => {
             setIsExpanded(gameLayout?!isExpanded:true);
             articleRef.current?.focus({ preventScroll: true });
           }}
         >
-          {gameLayout?(isExpanded?'إخفاء التفاصيل':'اضغط هنا لقراءة المزيد'):t('pages.products.read_more')}
-        </button>
+          {gameLayout?<><span>{isExpanded?'عرض أقل':'اضغط هنا لقراءة المزيد'}</span><span className="gachify-description-toggle-icon" aria-hidden="true"/></>:t('pages.products.read_more')}
+        </button>}
       </div>
     );
   }

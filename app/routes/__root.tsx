@@ -55,7 +55,7 @@ function RootComponent() {
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style>{introCss}</style>
+        <style href="gachify-intro" precedence="default">{introCss}</style>
         {fontStylesheet&&fontStylesheet!==fontUrl&&<link rel="stylesheet" href={fontStylesheet}/>}
         {intro&&<link rel="preload" as="image" href={logo} fetchPriority="high"/>}
         {/* Home and product paint from inline critical CSS; `bootClient` adds the full sheet once
