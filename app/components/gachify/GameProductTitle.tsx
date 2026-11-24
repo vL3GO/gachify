@@ -1,7 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 
-export function GameProductTitle({title:rawTitle}:{title:string}) {
-  const title=/^[\s\u200e\u200f\u202a-\u202e\u2066-\u2069]*شحن(?:\s|$)/u.test(rawTitle)?rawTitle:'شحن '+rawTitle;
+export function GameProductTitle({title}:{title:string}) {
   const box=useRef<HTMLDivElement>(null),measure=useRef<HTMLSpanElement>(null);
   const [size,setSize]=useState<number>();
   useEffect(()=>{

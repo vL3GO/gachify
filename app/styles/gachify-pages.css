@@ -37,7 +37,7 @@
 .gachify-game-account-fields .gf-saved-account-message:empty{display:none}
 #main-content :is(.gf-game-product,.gf-game-category) .gachify-account-verification{margin:0}
 #main-content :is(.gf-game-product,.gf-game-category) .gq-check{min-height:40px;margin:0;padding:10px;background:linear-gradient(#125c65,#0c424d);border-color:#2d6570;border-radius:10px;font-size:12px}
-#main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar{position:static;inset:auto;padding:12px 0 0;margin:0;background:none;border:0;box-shadow:none}
+#main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar{position:static;inset:auto;padding:12px 0 0;margin:0;background:transparent!important;border:0;box-shadow:none}
 #main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__quantity{margin:0 0 6px;background:none}
 #main-content :is(.gf-game-product,.gf-game-category) .sticky-product-bar__btn{margin:0}
 
