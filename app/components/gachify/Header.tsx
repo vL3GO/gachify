@@ -3,7 +3,7 @@ import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks/HookSlot';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
-import { SallaUserMenu } from '@salla.sa/twilight-components-react/user-menu';
+import { SallaUserMenuCore as SallaUserMenu } from '@salla.sa/twilight-components-react/user-menu';
 import { useRouterState } from '@tanstack/react-router';
 import { ASSETS, GAMES, categoryId } from '../../lib/gachify';
 import { gameBindings } from '../../lib/gachifyBlocks';
